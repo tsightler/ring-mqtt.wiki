@@ -1,4 +1,4 @@
-## Standard Install 
+## Standard Install
 Standard installation is possible; however, this method is not regularly tested and you will mostly on your own to solve any installation problems if you choose to use this method.  Installing using this method is not complex, but it assumes you have basic Linux admin knowledge such as working with unit files, manually installing binary files and a basic understanding of permissions, etc.  If you do not have this knowledge then I highly recommend using the Docker install method instead.
 
 ### Installation
