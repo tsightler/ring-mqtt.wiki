@@ -11,45 +11,30 @@ Ring video streaming support is implemented by running a local instance of rtsp-
 Live Stream:  <camera_id>_live  
 Event Stream: <camera_id>_event
 
-To start a stream all that is required is to use any media client that support the RTSP protocol to connect to the given URL.  Behind the scenes the rtsp-simple-server uses an on-demand script to communicate via MQTT to ring-mqtt to instruct it when to start and stop the video stream.
+To start a stream all that is required is to use any media client that supports the RTSP protocol to connect to the given RTSP URL.  Behind the scenes, when a client connects to rtsp-simple-server and requests a stream, rtsp-simple-server runs an on-demand script which communicates using MQTT to the ring-mqtt process sending the required commands to start and stop the video stream.
 
-The "live" path always starts a live view stream for the camera, while the "event" path starts a stream of a previously recorded event.  By default the event stream plays the most recently recorded motion event, however you can use the event select feature to select any for the 5 most recent motion, ding (doorbells only), or on-demand recording events.  For more details see the event stream section below.
+The "live" path always starts a live view stream for the camera, while the "event" path starts a stream of a previously recorded event.  By default, the event stream plays the most recently recorded motion event, however the event select feature allows to select any of the five most recent motion, ding (doorbells only), or on-demand recording events to be played back.  For more details see the event stream section below.
 
 ### Live stream configuration with Home Assistant
-Due to the fact that MQTT is not a technology suitable for streaming, the MQTT camera support in Home Assistant only supports still images updated at most every 10 seconds and it is not currently possible to have Home Assistant automatically discover the video streaming cameras via the MQTT integration.  Because of this, the video streaming cameras will need to be configured manually in configuration.yaml.  Home Assistant provides a significant number of camera platforms that can work with RTSP streams, but this document will focus on the setup of the [Generic IP Camera](https://www.home-assistant.io/integrations/generic/) integration.
+Due to the fact that MQTT is not a technology suitable for streaming, the MQTT camera support in Home Assistant only supports still images updated at most every 10 seconds and it is not currently possible to have Home Assistant automatically discover the video streaming cameras via the MQTT integration.  Because of this, the video streaming cameras will need to be added manually to Home Assistant.  Home Assistant provides a significant number of camera platforms that can work with RTSP streams, but this document will focus on the setup of the [Generic Camera](https://www.home-assistant.io/integrations/generic/) integration.
 
-To setup the generic IP camera you will need to manually add entries to the Home Assistant configuration.yaml file.  How to do this is outside of the scope of this document so please read up on that if you are not familiar with editing the Home Assistant configuration files.
-
-Setting up a camera requires a basic entry like this at a minimum:
-```yaml
-camera:
-  - platform: generic
-    name: <Your Device Name Here>
-    still_image_url: <image_url>
-    stream_source: <stream_url>
-```
-
-The "name" option is the name that the camera will appear as in the Home Assistant UI.  You can use a URL to any image for the still_image_url but the suggested configuration is to enable the snapshot feature in this addon and use the camera proxy API so you get a nice, automatically updating still image.  The configuration example below does exactly that, providing an example of using a value template to pull the current MQTT snapshot image using the Home Assistant camera proxy API.  Using this setup, the picture glance card will display the most recent snapshot and simply clicking the image will open the video stream.
+Starting with Home Assistant version 2022.4.0, Generic Cameras must be added via the Home Assistant UI (much to my personal dismay).  Follow the instructions in the [Generic Camera](https://www.home-assistant.io/integrations/generic/) integration documentation to start the configuration workflow (basically, go to **Configuration**, select **Devices & Services**, click **Add Integration**, search for and select **Generic Camera**).  This will eventually bring up an Options screen with entries for Still Image URL, Stream Source URL and various other properties.
 
 The stream_source is the URL required to play the video stream.  To make the camera setup as easy as possible, ring-mqtt attempts to guess the required entries and includes them as attributes in the camera info sensor.  Simply open the camera device in Home Assistant, select the Info sensor entity, and the open the attributes and there will be a stream source and still image URL entry that you can copy and paste to create your config.  Alternately, you can find the attributes using the Developer Tools portion of the UI and finding the info sensor entity for the camera.  While the addon makes efforts to guess the correct URL, because the addon runs as an entirely separate process from Home Assistant, it has limited information to build the exact URL so in many cases it will not be 100% correct.  When running as an addon, the code does attempt to query the API to get more information, but it still may not get exact port and other data correct.
 
-The following example uses a camera with the name "Front Porch" in the Ring app.  The MQTT discovered snapshot camera has a Home Assistant entity ID of **camera.front_porch_snapshot** and the camera device ID is **3452b19184fa** so the attributes in the info sensor are as follows:
+The following example uses a camera with the name "Front Porch" in the Ring app.  The MQTT discovered snapshot camera has a Home Assistant entity ID of **camera.front_porch_snapshot** and the camera device ID is **3452b19184fa** so the attributes for the example info sensor are as follows:
 ```
 Still Image URL: http://<MY_HA_HOSTNAME>:8123{{ states.camera.front_porch_snapshot.attributes.entity_picture }}  
-Stream Source:   rtsp://03cabcc9-ring-mqtt:8554/3452b19184fa_live
+Stream Source URL: rtsp://03cabcc9-ring-mqtt:8554/3452b19184fa_live
 ```
-To create the generic IP camera for the live video stream, in the configuration.yaml, simply add the following lines:
-```yaml
-camera:
-  - platform: generic
-    name: Front Porch Video
-    still_image_url: http://<MY_HA_HOSTNAME>:8123{{ states.camera.front_porch_snapshot.attributes.entity_picture }}
-    stream_source: rtsp://03cabcc9-ring-mqtt:8554/3452b19184fa_live
-```
+Use those attribute values and enter them into the appropriate fields in the Generic Camera options UI.  Most of the other options can be left blank or as-is and they will be automatically detected, but, if desired, the RTSP protocol can be forced to TCP (the only option currently supported by the addon) and the framerate set to 30Hz (most Ring cameras will do between 15-25Hz, but a few higher end models support 30Hz and I've been unable to tell that this setting makes any actual difference).  In some cases Home Assistant may prompt for media type (I have no idea why this happens sometimes but not others) but, if you get this prompt, simply enter `video/mp4`.
 
-Note that the still_image_url uses the guessed hostname and/or localhost.  This could work in some cases, but if SSL is enabled or the default port has been changed, the correct URL may not be reflected here, simply use the Home Assistant base URL with the value template on the end and make sure there is no slash after the hostname or port.  For example, if the Home Assistant instance is accessed directly via https://myha.mydomain.local/ then the URL would be https://myha.mydomain.local{{ states.camera.front_porch_snapshot.attributes.entity_picture }}.  If SSL is in use, but is using self-signed certificates, or if the use of localhost or the IP address instead of the full HA hostname is desired, then the `verify_ssl: false` config option will likely need to be added as well.  This is because the SSL certificate will typically be bound to the HA instance full hostname so attempts to connect via localhost/IP address will cause invalid certificate warnings.
+Note that the still_image_url uses the guessed hostname and/or localhost.  This could work in some cases, but if SSL is enabled or the default port has been changed, the correct URL may not be reflected here, simply use the Home Assistant base URL with the value template on the end and make sure there is no slash after the hostname or port.  For example, if the Home Assistant instance is accessed directly via https://myha.mydomain.local/ then the URL would be https://myha.mydomain.local{{ states.camera.front_porch_snapshot.attributes.entity_picture }}.  If SSL is in use, but is using self-signed certificates, or if the use of localhost or the IP address instead of the full HA hostname is desired, then you will need to uncheck the `Verify SSL certificate` option in the UI.  This is because the SSL certificate will typically be bound to the HA instance full hostname so attempts to connect via localhost/IP address will cause invalid certificate warnings.
 
-Once the configuration is saved, simply reload the configuration (generic IP camera entities can be reloaded without a full HA restart) and the new camera entities should appear.  These cameras can now be added to the dashboard via a Picture Glance card or any other card that supports cameras.  With no special configuration this should now provide a card that provides still image snapshots based on the addon snapshot settings, and then, with a click, open a window that starts a live stream of that camera.
+Technically this is all that is required, however, I find that the entity names and IDs that Home Assistant generates when adding generic cameras via the UI are frustrating at best and comically absurd at worst, thus you may want to edit them to something more friendly.  To do this, either select the newly added camera from the Integration panel and then click the entity link to go directly to the camera entity, or select the entities tab and search for all Generic Camera entities (just typing "Generic" into the search field seems to work).  Once you see your camera you can click it and edit the display name and entity ID into something a human might think is reasonable.
+
+Once the configuration steps are complete the camera can be added to the dashboard via a Picture Glance card or any other card that supports cameras. 
+ The card should display the still image snapshots based on the addon snapshot settings, and then, with a click, open a window that starts a live stream of that camera (or event stream if you use the event stream camera as the primary entity of the picture glance card).
 
 The picture glance card is quite flexible and it's possible to add the additional camera entities to this card as well, like the motion, light and siren switches (for devices with those features) and the stream switch.  With this setup it's possible to see at a glance if any motion/ding event is active, see the latest snapshot from that event, see the light/siren/stream state, and a simple click opens the live stream.
 
