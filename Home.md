@@ -10,9 +10,9 @@ Home Assistant style MQTT discovery is supported which allows for easy integrati
 ## Installation
 Docker is the recommended installation method.  While it's completely possible to install this code manually as a service on Linux, it requires manually satisfying pre-requisites, copying systemd unit files and registering the service, etc.  I do not test the standard install method so if you go with this method you are mostly on your own to solve problems with versions and dependencies. Note that this project supports only Linux platforms and will not run properly on Windows.  Please read the documentation for your preferred install method below for details on the require installation steps and configuration:
 
-[Docker Install](https://github.com/tsightler/ring-mqtt/blob/main/docs/DOCKER.md)
+[Docker Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Docker))
 
-[Standard/Manual Install](https://github.com/tsightler/blob/main/ring-mqtt/docs/STANDARD.md)  **(DEPRECATED)**
+[Standard Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Standard))
 
 ### Camera video stream configuration
 Please read the detailed [camera documentation](https://github.com/tsightler/ring-mqtt/wiki/Video-Streaming-Support) for more information on video streaming configuration.
