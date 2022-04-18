@@ -18,7 +18,7 @@ Before the first run of the ring-mqtt image, select a source path on the Docker 
 | disarm_code | Used only with Home Assistant, when defined this option causes the Home Assistant Alarm Control Panel integration to require entering this code to disarm the alarm | blank |
 | location_ids | Array of location Ids in format: ["loc-id", "loc-id2"], see [Limiting Locations](#limiting-locations) for details | blank |
 
-### Install the Docker Image
+### Pull the Docker Image
 While it is possible to build the image locally from the included Dockerfile, it is recommended to install and update by pulling the official image directly from Docker Hub.  To pull the image manually without running the container, simply issue the following command:
 ```bash
 docker pull tsightler/ring-mqtt
