@@ -1,12 +1,12 @@
 ## Standard Install
-Standard installation is possible; however, this method is not regularly tested and you will mostly on your own to solve any installation problems if you choose to use this method.  Installing using this method is not complex, but it assumes you have basic Linux admin knowledge such as working with unit files, manually installing binary files and a basic understanding of permissions, etc.  If you do not have this knowledge then I highly recommend using the Docker install method instead.
+Standard installation is possible; however, this method is not regularly tested and you will mostly be on your own to solve any installation problems if you choose to use this method this installation using the fully tested and supported Docker image is highly recommended instead.  Installation using this method is not complex, but it does require basic Linux admin knowledge such as working with systemd unit files, installation of binary applications both using the system package manager and manually, as well as a working understanding of file/folder permissions, etc.
 
 ### Installation
 #### Pre-requisites
-- NodeJS version must be at least 14.17.0 (latest LTS is recommended)
-- [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server) v0.17.4 or later must be installed and available in the system path.
-- The Mosquitto clients package (mosquitto_sub/mosquitto_pub) must be available in the system path
-- The jq package must be installed.  This is usually available via the OS package manager (Ubuntu: "sudo apt install jq").
+- NodeJS version should be 16.14.0 or later (latest LTS version is recommended).  It's possible this code might run on 14.17.0 and later versions, however, no testing has been completed on versions older than the recommended version.
+- [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server) v0.18.0 or later should be installed and available in the system path.  You will need to download the appropriate binary for your architecture and place the file somewhere in the system path (/usr/local/bin is a common location). 
+- The Mosquitto clients package (mosquitto_sub/mosquitto_pub) must be installed.  These clients should be available via the package manager on most distributions (Ubuntu/Debian: "sudo apt install mosquitto-clients")
+- The jq package must be installed.  This package should be available via the OS package manager on most distributions (Ubuntu/Debian: "sudo apt install jq").
 
 #### Perform Install
 Once the pre-requisites have been met, simply clone this project from GitHub into a directory of your choice (the included systemd unit file below assumes /opt but can be easily modified):
@@ -27,12 +27,8 @@ This will install all of the required node dependencies.  Now edit the config.js
 #### Configuration Options
 | Config Option | Description | Default |
 | --- | --- | --- |
-| host | Hostname for MQTT broker | localhost |
-| port | Port number for MQTT broker | 1883 |
-| mqtt_user | Username for MQTT broker | blank |
-| mqtt_pass | Password for MQTT broker | blank |
+| mqtt_url | URL for connecting to MQTT server.  Example: mqtts://user:password@my-mqtt-host:8883 (TLS encryption with username/password authentication) | mqtt://localhost:1883 |
 | enable_cameras | Default false since the native Ring component for Home Assistant supports cameras, set to true to enable camera/chime support in this add-on.  Access to Chimes cannot be granted to shared users so Chime support requires use of the primary Ring account. | false |
-| snapshot_mode | Enable still snapshot image updates from camera, see [Snapshot Options](#snapshot-options) for details | 'disabled' |
 | livestream_user | Specify a password for RTSP connections.  Highly recommended if the RTSP port for external media player access is enabled.  The livestream_password option must also be defined or this option is ignored. | blank |
 | livestream_pass | Specify a password for RTSP connections.  Highly recommended if the RTSP port for external media player access is enabled.  The livestream_user option must also be defined or this option is ignored. | blank |
 | enable_modes | Enable support for Location Modes for sites without a Ring Alarm Panel | false |
@@ -68,4 +64,4 @@ node ./get-ring-token.js
 **!!! Important Note regarding the security of your refresh token !!!**  
 Using 2FA authentication opens up the possibility that, if the environment running ring-mqtt is compromised, an attacker can acquire the refresh token and use this to authenticate to your Ring account without knowing your username/password and completely bypassing the standard 2FA protections.  Please secure your environment carefully.
 
-Because of this added risk, it can be a good idea to create a second account dedicated for use with ring-mqtt and provide access to the devices you would like that account to be able to control.  This allows actions performed by this script to be easily audited since they will show up in activity logs with their own name instead of that of the primary account.  However, if do choose to use a secondary, shared account there are some limitations as Ring does not allow certain devices and functions to be granted access to shared accounts.  When using a secondary account support for Chimes, Smart Lighting groups, and Base Station volume control will not function.
+Because of this added risk, it can be a good idea to create a secondary account dedicated for use with ring-mqtt and provide shared access to the devices you would like that account to control.  This allows actions performed by this script to be easily audited since they will show up in activity logs with a unique username instead of the primary account name.  However, when using a secondary/shared account there are some functional limitations as Ring does not allow shared accounts access to certain devices and functions.  Because of these limitations, shared accounts do not provide support for Chimes, Smart Lighting groups, and Base Station volume control.
