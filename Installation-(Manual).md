@@ -1,5 +1,5 @@
-## Standard Install
-Standard installation is possible; however, this method is not regularly tested and you will mostly be on your own to solve any installation problems if you choose to use this method this installation using the fully tested and supported Docker image is highly recommended instead.  Installation using this method is not complex, but it does require basic Linux admin knowledge such as working with systemd unit files, installation of binary applications both using the system package manager and manually, as well as a working understanding of file/folder permissions, etc.
+## Manual Install
+Manual installation is possible; however, this method is not regularly tested and you will mostly be on your own to solve any installation problems if you choose to use this method this installation using the fully tested and supported Docker image is highly recommended instead.  Installation using this method is not complex, but it does require basic Linux admin knowledge such as working with systemd unit files, installation of binary applications both using the system package manager and manually, as well as a working understanding of file/folder permissions, etc.
 
 ### Installation
 #### Pre-requisites
