@@ -1,5 +1,5 @@
 ## Overview
-With this 4.x release topic levels have been refactored for consistency using the following general format
+Topic levels are created using a consistent, predictable format using the following example:
 ```
 ring/<location_id>/<ring_category>/<device_id>/<device_type>/state
 ring/<location_id>/<ring_category>/<device_id>/<device_type>/command
@@ -12,9 +12,9 @@ The script monitors hub-based devices (alarm and smart lighting) via the WebSock
 ring/<location_id>/<product_category>/<device_id>/status
 ```
 
-Each device also includes an "info" sensor where the state topic includes various supplemental data for the device in JSON format.  This available information varies by device type and includes data such as battery level, tamper status, communication state, volume, Wi-Fi signal strength, and other device specific data.  Recent versions also include separate attribute sensors for battery, tamper and Wi-Fi___33 status.
+Each device also includes an information sensor that provides various supplemental data for the device in JSON format.  The available information varies by device type and includes data such as battery level, tamper status, communication state, volume, Wi-Fi signal strength, and other device specific information.  Recent versions also include separate attribute sensors for battery, tamper and wireless status.
 
-For the individual device capabilities the state and command messages are simple text based values (not JSON), which use the default values for the equivalent Home Assistant device integration.  Some sensors may have multiple attributes, such as a multi-level-switch with both on/off and brightness, so they will have a standard state/command topic and an additional topic in the format of <attribute>_state and <attribute>_topic.  Below is a listing of all currently supported devices and topics.
+For the individual device capabilities, the state and command messages are simple text based values (not JSON), generally using the default values for the equivalent Home Assistant device integration.  Some devices have multiple capabilities, such as a multi-level-switch with both on/off and brightness, so they will have a standard state/command topic and an additional topic in the format of <capability>_state and <capability>_topic.  Below is a listing of the supported devices, topics and their supported values.
 
 ## Device Topics
 ### Alarm Control Panel (virtual device)
