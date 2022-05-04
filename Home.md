@@ -1,6 +1,6 @@
 ![ring-mqtt-logo](https://raw.githubusercontent.com/tsightler/ring-mqtt/dev/images/ring-mqtt-logo.png)
 
-## Description
+## Overview
 The ring-mqtt project acts as a bridge between alarm, smart lighting and camera devices sold by Ring LLC and an MQTT broker thus allowing any automation tools that can leverage the open standards based MQTT protocol to monitor and control these devices.  The project also supports video streaming by providing an RTSP gateway service that allows any media client supporting the RTSP protocol to connect to a Ring camera livestream or to play back recorded events (Ring Protect subscription required for event recording playback).  Please review the full list of [supported devices and features](#supported-devices-and-features) for more information on current capabilities.
 
 The code is written primarily in JavaScript and leverages the excellent [ring-client-api](https://github.com/dgreif/ring) for communicating with the same REST API used by the official Ring apps.  For video streaming ring-client-api establishes the RTP steam via a SIP session and forwards the packets to an FFmpeg which publishes the stream via RTSP to [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server).
@@ -14,13 +14,13 @@ Docker is the recommended installation method.  While it's completely possible t
 
 [Advanced/Manual Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Manual)) **<-- Possible, but you will be largely on your own**
 
-### Camera configuration
+## Camera configuration
 Please read the detailed [camera documentation](https://github.com/tsightler/ring-mqtt/wiki/Video-Streaming-Support) for more information on video streaming configuration.
 
 **!!!! Important note regarding camera support !!!!**    
 The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming CCTV cameras.  Ring cameras are designed to work with Ring cloud servers for on-demand streaming based on detected events (motion/ding) or interactive viewing.  Even when using ring-mqtt, all streaming still goes through Ring cloud servers and is not local.  Attempting to leverage this project for continuous streaming is not a supported use case and attempts to do so will almost certainly end in disappointment, this includes use with NVR tools like Frigate, Zoneminder or motionEye as well as others.
 
-### MQTT Topics
+## MQTT Topics
 MQTT topics are built consistently during each startup.  The easiest way to determine the device topics is to run the script with debug output.  More details about the topic format for all devices is available in [Device MQTT Topics](https://github.com/tsightler/ring-mqtt/wiki/Device-MQTT-Topics).
 
 ## Supported Devices and Features
