@@ -109,8 +109,8 @@ MQTT topics are built consistently during each startup.  The easiest way to dete
 - Monitors Home Assistant MQTT birth messages to trigger automatic resend of configuration and state data after Home Assistant restart
 - Does not require MQTT retain and can work well with brokers that provide no persistent storage
 
-### Additional Feature Details
-#### Snapshot Options
+## Additional Feature Details
+### Snapshot Options
 Ring-mqtt has the ability to take still image snapshots based on motion events or at specific intervals.  These images can be automatically displayed in many home automation platforms, such as Home Assistant, via a camera entity/device.  Please note that these are not live action as MQTT is limited in this regard, however, even these snapshots can be quite useful.  There are a few modes that can be enabled:
 
 | Mode | Description |
@@ -126,15 +126,15 @@ When interval mode is selected, snapshots of cameras with wired power supplies a
 
 Battery powered cameras have significant limitations with regard to their snapshot capabilities.  These limitation can impact both the speed and ability to acquire snapshots.  These cameras are unable to take snapshots while they are recording or live streaming.  Because of this, ring-mqtt attempts to detect cameras in battery powered mode and uses alternate methods to acquire snapshots from these cameras during detected motion events by starting a live stream and extracting a still frame directly from the stream.  This is of course slower than just taking a standard snapshot, so battery cameras usually take an additional 4-8 seconds before a motion snapshot is updated. 
 
-#### Arming Bypass
+### Arming Bypass
 By default, attempts to arm the alarm when any contact sensors are in faulted state will fail with an audible message from the base station that sensors require bypass. Arming will retry 5 times every 10 seconds giving time for doors/windows to be closed, however, if sensors still require bypass after this time, arming will fail.
 
 Ring-mqtt exposes a switch labeled "Arming Bypass Mode" which can be toggled to change this arming behavior.  When this switch is "on", arming commands will automatically bypass any actively faulted contact sensors.  While this option always defaults to "off" on startup, if it is desired for the default state to always be "on" a simple automation can handle this case.
 
-#### Location Limiting
+### Location Limiting
 By default, this script will discover and monitor enabled devices across all locations to which the specified account has access, even shared locations.  During startup all locations must be initially online or the script will wait forever until those locations are reachable.  To limit monitored locations it's possible to create a separate account and assign only the desired resources to it, or to pass the specific location IDs using the appropriate config option.  To get the location id from the Ring website simply login to [Ring.com](https://ring.com/users/sign_in) and look at the address bar in the browser. It will look similar to `https://account.ring.com/account/dashboard?l=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with the last path element being the location id (the id is after "?l=").
 
-#### Volume Control
+### Volume Control
 Volume Control is supported for Ring Keypads and Base Stations.  Note that Ring shared users do not have access to control the Base Station volume so, if you want to control the Base Station volume using this integration, you must generate the refresh token using the primary Ring account.  During startup the system attempts to detect if the account can control the base station volume and only shows the volume control if it determines the account has access.  This is a limitation of the Ring API as even the official Ring App does not offer volume control to shared users.
 
 ## Debugging
