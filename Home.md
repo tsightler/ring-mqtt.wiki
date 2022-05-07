@@ -12,7 +12,7 @@ Docker is the recommended installation method.  While it's completely possible t
 
 [Addon Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Addon)) **<-- For users running Home Assistant OS or Home Assistant Supervised**
 
-[Docker Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Docker)) **<-- This method is fully supported and highly preferred**
+[Docker Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Docker)) **<-- Fully supported and highly preferred**
 
 [Advanced/Manual Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Manual)) **<-- Possible, but you will be largely on your own**
 
