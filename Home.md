@@ -32,7 +32,7 @@ MQTT topics are built consistently during each startup.  The easiest way to dete
     - Alarm Control Panel
       - Arm/Disarm actions
       - Arm/Disarm commands are monitored for success and retried automatically
-      - Automatic and manual [sensor bypass whem arming](#sensor-bypass)
+      - Automatic and manual [sensor bypass](#sensor-bypass) when arming
       - Alarm states:
         - Disarmed
         - Armed Home
@@ -114,27 +114,38 @@ MQTT topics are built consistently during each startup.  The easiest way to dete
 
 ## Additional Feature Details
 ### Snapshot Options
-Ring-mqtt has the ability to take still image snapshots based on motion events or at specific intervals.  These images can be automatically displayed in many home automation platforms, such as Home Assistant, via a camera entity/device.  Please note that these are not live action as MQTT is limited in this regard, however, even these snapshots can be quite useful.  There are a few modes that can be enabled:
+Ring-mqtt has the ability to take still image snapshots based on motion events or at specific intervals.  These images can be automatically displayed in many home automation platforms, such as Home Assistant, via a camera entity/device.  Please note that these are not live action as MQTT is limited in this regard, however, even these snapshots can be quite useful.  The snapshot mode can be set per-camera and will be remembered as part of the device state, the following modes are available:
 
 | Mode | Description |
 | --- | --- |
-| disabled | No snapshot images will be requested or sent |
+| auto | This is the default behavior and is designed to optimize based on high vs low-power Ring devices.  For high-powered devices (most line-powered devices) this enables both interval and motion snapshots.  For low-powered devices (generally battery powered devices, but also some lower-end wired doorbells) this mode defaults to only motion snapshots to avoid any additional power drain by default. |
 | motion | Snapshots are refreshed only on detected motion events |
-| interval | Snapshots are refreshed on scheduled interval only |
-| all | Snapshots are refreshed on both scheduled and motion events, interval snapshots are paused during active motions events |
+| interval | Snapshots are refreshed on scheduled interval only. |
+| all | Snapshots are refreshed on both scheduled and motion events.  Interval snapshots are paused during active motions events. |
+| disabled | No snapshots are taken for this camera in any case. |
 
 When snapshot support is enabled, the script always attempts to grab a snapshot on initial startup.
 
-When interval mode is selected, snapshots of cameras with wired power supplies are taken every 30 seconds by default, for battery powered cameras taking a snapshot every 30 seconds leads to significant power drain so snapshots are taken only every 10 minutes, however, if the Ring Snapshot Capture feature is enabled, snapshots are instead taken at the frequency selected in the Ring app for this feature (minimum 5 minutes for battery powered cameras).  If interval mode is enabled the interval can be changed dynamically from 10 to 604,800 seconds (7 days).
+When any mode includes interval snapshots the default interval is selected as follows:
+* For high-powered devices (most line-powered cameras and higher end wired doorbells) snapshots default to every 30 seconds
+* For low-powered devices (battery/solar powered and some lower end wired doorbells) the code attempts to detect the snapshot interval configured for the Snapshot Capture feature in the Ring app and uses that interval or, if this value cannot be determined, default to 600 seconds.
 
-Battery powered cameras have significant limitations with regard to their snapshot capabilities.  These limitation can impact both the speed and ability to acquire snapshots.  These cameras are unable to take snapshots while they are recording or live streaming.  Because of this, ring-mqtt attempts to detect cameras in battery powered mode and uses alternate methods to acquire snapshots from these cameras during detected motion events by starting a live stream and extracting a still frame directly from the stream.  This is of course slower than just taking a standard snapshot, so battery cameras usually take an additional 4-8 seconds before a motion snapshot is updated. 
+The snapshot interval can be set manually per-camera and these setting will be persisted in the state file to be used during future startups.
 
-### Arming Bypass
-By default, attempts to arm the alarm when any contact sensors are in faulted state will fail with an audible message from the base station that sensors require bypass. Arming will retry 5 times every 10 seconds giving time for doors/windows to be closed, however, if sensors still require bypass after this time, arming will fail.
+Note that low-power mode cameras have significant limitations with regard to their snapshot capabilities and these limitations impact the ability to acquire snapshots in all cases.  These cameras are unable to take snapshots while they are recording or live streaming and thus rely on a special image UUID which is part of the push notification.  This feature requires a Ring Protect plan and rich notifications must be enabled.  Also, if any smart notifications are enabled to reduce notifications to the Ring app, then ring-mqtt will also be unable to get those notifications as it depends on the same notification settings.  You can potentially work around this by using a separate account on the phone vs ring-mqtt with different notification settings.
 
-Ring-mqtt exposes a switch labeled "Arming Bypass Mode" which can be toggled to change this arming behavior.  When this switch is "on", arming commands will automatically bypass any actively faulted contact sensors.  While this option always defaults to "off" on startup, if it is desired for the default state to always be "on" a simple automation can handle this case.
+### Sensor Bypass
+Each alarm sensor includes a bypass mode selector that allows the bypass behavior to be set for each sensor individually.  The three possible modes are as follows:
 
-### Location Limiting
+| Mode | Description |
+| --- | --- |
+| Never | The sensor will never be bypassed, if sensor is faulted it will prevent arming.  This is the default behavior. |
+| Faulted | The sensor will be automatically bypassed if it is faulted during an arming attempt. |
+| Always | The sensor will be bypassed during an arming attempt, regardless of its existing state. |
+
+The contact, zone and tilt sensors support all three modes, while motion and glassbreak sensors support only the Never and Always modes.
+
+### Limiting Locations
 By default, this script will discover and monitor enabled devices across all locations to which the specified account has access, even shared locations.  During startup all locations must be initially online or the script will wait forever until those locations are reachable.  To limit monitored locations it's possible to create a separate account and assign only the desired resources to it, or to pass the specific location IDs using the appropriate config option.  To get the location id from the Ring website simply login to [Ring.com](https://ring.com/users/sign_in) and look at the address bar in the browser. It will look similar to `https://account.ring.com/account/dashboard?l=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with the last path element being the location id (the id is after "?l=").
 
 ### Volume Control
