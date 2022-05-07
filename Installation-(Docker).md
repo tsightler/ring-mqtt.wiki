@@ -30,7 +30,7 @@ Ring has made two factor authentication (2FA) mandatory thus the script now only
 #### Acquire a token for the Docker image via CLI
 Run the bundled get-ring-token.js utility directly via the Docker command line to acquire the token:
 ```bash
-docker run -it --rm --mount type=bind,source=/etc/ring-mqtt,target=/data --entrypoint /app/ring-mqtt/get-ring-token.js tsightler/ring-mqtt
+docker run -it --rm --mount type=bind,source=/etc/ring-mqtt,target=/data --entrypoint /app/ring-mqtt/init-ring-mqtt.js tsightler/ring-mqtt
 ```
 
 **!!! Important Note regarding the security of your refresh token !!!**  
