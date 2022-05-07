@@ -32,7 +32,7 @@ MQTT topics are built consistently during each startup.  The easiest way to dete
     - Alarm Control Panel
       - Arm/Disarm actions
       - Arm/Disarm commands are monitored for success and retried automatically
-      - [Arm/Disarm arming bypass switch](#arming-bypass) (Allows arming with faulted contact sensors)
+      - Automatic and manual [sensor bypass whem arming](#sensor-bypass)
       - Alarm states:
         - Disarmed
         - Armed Home
@@ -98,6 +98,7 @@ MQTT topics are built consistently during each startup.  The easiest way to dete
   - Smart Lighting
     - Lighting and motion sensor devices
     - Light groups (requires using Ring primary account)
+    - Light duration (set per-device)
     - Device info sensor with detailed state information (exact info varies by device)
   - Location Modes
     - For locations without a Ring Alarm, can add a security panel style device for controlling camera settings via Ring Location Modes feature
