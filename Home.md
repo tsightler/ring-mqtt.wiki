@@ -139,9 +139,9 @@ Each alarm sensor includes a bypass mode selector that allows the bypass behavio
 
 | Mode | Description |
 | --- | --- |
-| Never | The sensor will never be bypassed, if sensor is faulted it will prevent arming.  This is the default behavior. |
-| Faulted | The sensor will be automatically bypassed if it is faulted during an arming attempt. |
-| Always | The sensor will be bypassed during an arming attempt, regardless of its existing state. |
+| never | The sensor will never be bypassed, if sensor is faulted it will prevent arming.  This is the default behavior. |
+| faulted | The sensor will be automatically bypassed if it is faulted during an arming attempt. |
+| always | The sensor will be bypassed during an arming attempt, regardless of its existing state. |
 
 The contact, zone and tilt sensors support all three modes, while motion and glassbreak sensors support only the Never and Always modes.
 
@@ -175,7 +175,7 @@ This option can also be useful when using the script with external MQTT tools as
 
 **Example for Docker**
 ```bash
-docker run -it --rm --mount type=bind,source=/etc/ring-mqtt,target=/data -e "MQTTHOST=host_name" -e "MQTTUSER=mqtt_user" -e "MQTTPASSWORD=mqtt_pw" -e "RINGTOKEN=ring_refreshToken" -e "DEBUG=ring-mqtt" tsightler/ring-mqtt
+docker run -it --rm --mount type=bind,source=/etc/ring-mqtt,target=/data -e "DEBUG=ring-*" tsightler/ring-mqtt
 ```
 
 **Example for Standard Install**\
