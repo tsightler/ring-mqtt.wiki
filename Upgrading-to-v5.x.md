@@ -1,33 +1,42 @@
 ## Overview
-The 5.x release of ring-mqtt includes a number of configuration and operational changes that may require manual steps to return an upgraded setup to expected operational state.  These breaking changes are summarized below, please read carefully prior to performing the upgrade.
+The 5.x release of ring-mqtt includes a number of configuration and operational changes that will likely require manual steps to return an upgraded setup to the expected operational state.  These breaking changes are summarized below, please read carefully prior to performing the upgrade.
 
-**Configuration Changes**
-* The use of environment variables to configure Docker installs has been deprecated
-* The MQTT connection is now defined via a single URL vs individual options for host/port/user/password.  This allows support for MQTTS and also additional advanced MQTT functions via the new MQTT options configuration.  See MQTT Options for details.
-* The ring token is no longer a valid configuration option for any install method
-* Camera support is now enabled by default and must be explicitly disabled by setting `enable_cameras: false`
-* Snapshot mode is no longer a valid global configuration option and should be enabled individually for each camera.  See Snapshot Options for details.
-* Beam duration is no longer a valid global configuration option and should be set for each light.  See Smart Lighting Options for details.
+### Configuration Changes
+The 5.x release of ring-mqtt uses a new MQTT configuration method that leverages an MQTT URL to define the MQTT connection parameters vs the previously separate settings for host/port/user/password and uses the standard `mqtt(s)://[username[:password]@]host[:port]` URL format.  The port number is optional and, if left off, defaults to 1883 for non-encrypted connections (mqtt://) and 8883 for TLS encrypted connects (mqtts://).  The username and password information is also optional but authentication to MQTT.  There is also now an "mqtt_options" configuration parameter which accepts a comma separate list of advanced options that can be used for self-signed certificates, certificate based authentication, or other advanced MQTT client options accepted by the MQTTjs library.  See MQTT Advanced Settings for more details.
 
-**Operational Changes**
-* Arming bypass mode is no longer a global switch on the alarm, instead, individual contact/motion/zone sensors now include options to set the bypass mode on a per-sensor basis.  See "Bypass Options" for details.
+For details on configuration changes required review the section below that matches your specific installation method:
 
-The exact steps required to update your installation of ring-mqtt will vary based on the installation method used, please read the section below that matches your specific installation method (Addon/Docker/Standard).  
+#### Home Assistant Addon Installation
+Upgrading to ring-mqtt v5.x will revert to automatic MQTT service discovery with the default mqtt_url value of `mqtt://auto_username:auto_password@auto_hostname`.  If automatic settings were used previously, then simply remove the legacy MQTT settings and save the config file.  If manual MQTT settings were in use previously those settings will need to be migrated to the mqtt_url format manually prior to removing the MQTT legacy settings.  For example, if you previously had settings like this:
 
-### Home Assistant Addon Install Configuration Upgrade
-When upgrading the addon most users should not need to do anything, however, if your setup was not using automatic MQTT discovery and authentication, you will need to manually update the mqtt_url settings with the username/password/host as the legacy settings are not automatically migrated.  Also, when using any of the legacy global options such as snapshot settings or beam duration, you will need to enable those options on the individual devices instead.  See the standard documentation for details on how to configure these features in 5.x.
+`mqtt_host: 192.168.1.180`
+`mqtt_port: 11883`
+`mqtt_user: mqtt_user`
+`mqtt_password: myMqttAuth`
 
-Also, after the upgrade the now unsused options may still appear in the Home Assistant UI, at the bottom of the configuration (below the "locations" configuration option).  These entries can be manually removed and the new configuration options saved.
+Then it will need to become the following:
 
-### Docker Install Configuration Upgrade
-Previous versions of ring-mqtt used environment variables for configuration when running in Docker.  With the release of 5.x this configuration method is deprecated.  Dockers installs now **require** a persistent volume to be mapped to the /data folder in the container (this was already highly recommended for storing the ring-state.json file).  On first run after upgrading to 5.x the existing environment variables will be used and a new config.json file will be written to the persistent volume.  For future startups settings will be read from the config.json file and environment variables will be ignored (the only exception is DEBUG environment variable).
+`mqtt_url: mqtt://mqtt_user:myMqttAuth@192.168.1.180:11883`
 
-If any of the legacy global options, such as snapshot settings or beam duration, were used previously, you will need to enable those options on the individual devices instead.  See the standard documentation for details on how to configure these features in 5.x.
+Note that individual URL fields can be left at the default values to get automatic configuration for those specific fields.  For example, to use a manual username/password with TLS enabled MQTT on the default port with the built in Mosquitto addon the following configuration is valid:
 
-### Standard Install Configuration Upgrade
-When used with a standard install the configuration file will be read and automatically updated, removing legacy global options and using prior MQTT settings to generate the mqtt_url option.  This should happen automatically as long as ring-mqtt can write to the location with the config.json file (should be the case since previously this was how the ring token was updated on standard installs).  Also, standard installs will now use ring-state.json in the same manner as other installation methods
+`mqtt_url: mqtts://mqtt_user:myMqttAuth@auto_hostname`
+
+With this URL the hostname and port will be automatically detected via the HA services API, but the username and password will use the manually configured values.
+
+Once all manually configured legacy MQTT settings have been migrated to the MQTT URL format they should be deleted from the options list and saved.  Also, any remaining legacy configuration options such as snapshot_mode, beam_duration and ring_token should be removed from the configuration.
+
+#### Docker Installation
+Previously, Docker installation of ring-mqtt used environment variables for configuration, however, with the release of v5.x this configuration method is deprecated.  Docker installs now **require** a persistent volume to be mapped to the /data folder in the container (this was already highly recommended and practically required previously for storing the ring-state.json file).  On the first run after upgrading to 5.x the existing environment variables will be used and a new config.json file will be written to the containers /data directory.  During future startups this file will be read for all settings and any environment variables will be ignored (the DEBUG environment variable is the only exception to this).
+
+While leaving these environment variables set will not cause any issues, it is recommended to remove these settings and perhaps provide a note or comment that configuration change should be made to the config.json file.
+
+#### Standard Installation
+When used with a standard, local installation the previous configuration file will be read during startup and automatically updated, removing legacy global options and using the prior MQTT option values to automatically generate the correct mqtt_url value.  This should happen automatically as long as ring-mqtt can write to the location with the config.json file (this should already be the case as, in prior versions, this was how the ring token was updated for the standard installation method).  Also, standard installs will now create and use a ring-state.json in the same manner as other installation methods, for storing the authentication token, persistent systemId, and device state information.
  
-If any of the legacy global options, such as snapshot settings or beam duration, were used previously, you will need to enable those options on the individual devices instead.  See the standard documentation for details on how to configure these features in 5.x.
+### Operational Changes
+#### Push Notifications
+
 
 
 
