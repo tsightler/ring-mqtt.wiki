@@ -1,3 +1,6 @@
+## Global Settings
+
+
 ## Additional Feature Details
 ### Snapshot Options
 Ring-mqtt has the ability to take still image snapshots based on motion events or at specific intervals.  These images can be automatically displayed in many home automation platforms, such as Home Assistant, via a camera entity/device.  Please note that these are not live action as MQTT is limited in this regard, however, even these snapshots can be quite useful.  The snapshot mode can be set per-camera and will be remembered as part of the device state, the following modes are available:
