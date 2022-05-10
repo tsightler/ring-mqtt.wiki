@@ -8,28 +8,36 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
 ### Overview
 Ring video streaming support is implemented by running a local RTSP server provided by the excellent rtsp-simple-server project.  Each discovered camera creates two RTSP paths that allow viewing the live camera stream and also to play back recorded streams saved on Ring servers.  These streams use the following format:
 
-Live Stream:  <camera_id>_live  
-Event Stream: <camera_id>_event
+Live Stream:  rtsp://<ip_or_hostname>/<camera_id>_live  
+Event Stream: rtsp://<ip_or_hostname>/<camera_id>_event
 
-To make the camera setup as easy as possible, ring-mqtt attempts to compute the required RTSP and Still Image URL and publishes these values as part of the camera info sensor attributes.  These values can be viewed using MQTT or, when using Home Assistant, they can be accessed via the UI using the following these steps:
+Optionally, users can define the livestream_user and livestream_pass configuration options and those values will be used to require authentication to the RTSP server, changing the paths as follows:
 
-1. From the Home Assistant **Devices** list find and select the Camera
+Live Stream:  rtsp://<livestream_user>:<livestream_password>@<ip_or_hostname>/<camera_id>_live  
+Event Stream: rtsp://<livestream_user>:<livestream_password>@<ip_or_hostname>/<camera_id>_event
+
+To make the camera setup as simple as possible, ring-mqtt attempts to "guess" the required RTSP and publishes these values as attributes of the camera info sensor.  Note that these values aren't always 100% correct, and you may need to tweak the hostname/IP or port numbers in some cases.  These values can be viewed using a MQTT client or, when using ring-mqtt with Home Assistant, they can be accessed in the UI via the following these steps:
+
+1. Find and select the desired camera from the Home Assistant **Devices** list view
 2. In the **Sensors** section of the device view select the **Info** sensor and, in the pop-up window, click the **Control** icon in the upper right corner
 3. Select **Attributes** to expand the available attribute properties
-4. Copy the **Stream Source** and **Still Image URL** values to a temporary location
+4. View and make a copy of the **Stream Source** value which is the guessed RTSP URL
 
-Alternately, you can find the attributes using the Developer Tools portion of the UI by selecting the info sensor entity for the camera and viewing the attributes for this entity.  The addon makes significant effort to guess the correct URL, including direct queries to the Home Assistant API to gather information, however, because the addon runs as an entirely separate process from Home Assistant, it does not always have 100% of the information required to build the exact URL so you may need to tweak the URL slightly, especially when using HTTPS or non-standard ports as part of the Home Assistant configuration.
-
-To start a stream, all that is required is to use any media client that supports the RTSP protocol to connect to the RTSP URL.  The path ending in "_live" starts a live view stream for the camera, while the path ending in "_event" starts a stream of the selected event recording.  By default, the event stream plays back the most recently recorded motion event by streaming the recording directly from Ring servers, however the event select feature allows selecting any of the five most recent motion, ding (doorbells only), or on-demand recording events.  For more details see the event stream section below.
+Once you have the RTSP URL starting a stream is simply a matter of using any media client that support the RTSP protocol (VLC for example) to connect to the RTSP server using the URL.  The path ending in "_live" starts a live stream for the camera, while the path ending in "_event" starts a stream of the selected event recording.  By default, the event stream plays back the most recently recorded motion event by streaming the recording directly from Ring servers, however the event select feature allows selecting any of the five most recent motion, ding (doorbells only), or on-demand recording events.  For more details see the event stream section below.
 
 ### Home Assistant quick configuration
 The live and event streams use RTSP for streaming and, as there is no automatic discovery support for Generic Cameras, the cameras must be configured in Home Assistant manually.  Home Assistant provides a significant number of camera platforms that can work with RTSP streams, but this document will focus on the setup of the [Generic Camera](https://www.home-assistant.io/integrations/generic/) integration. Starting with Home Assistant version 2022.4.0, Generic Cameras is performed via the Home Assistant UI.
 
-Note that you will need the stream source and still_image_url from the prior section to setup the camera.  Also important, the still_image_url value provided uses the guessed hostname and/or localhost.  This could work in some cases, however if HTTPS is enabled or the default port for the Home Assistant web frontend has been changed, the correct URL may not be reflected here.  Replaces the Home Assistant base URL with the value template on the end and make sure there is no slash after the hostname or port.  For example, if the Home Assistant instance is accessed directly via https://myha.mydomain.local/ then the URL would be https://myha.mydomain.local{{ states.camera.front_porch_snapshot.attributes.entity_picture }}.  If HTTPS is in use, but is using self-signed certificates, or if the use of localhost or the IP address instead of the full HA hostname is desired, then you will need to uncheck the `Verify SSL certificate` option in the UI, however, this should not be required if you use the correct hostname.
+Note that, in additional to the stream source URL, Home Assistant also supports an alternate URL for retrieving a still image from the camera.  This image will be displayed in the UI rather than starting a live stream immediate to pull an image.  This is ideal for Ring cameras since they are not intended for continuous viewing as there will always be an image available by using the snapshot camera.  The still_image_url attribute provides the addons "best guess" as to the correct template to acquire this image but, if you've changed your default entity names, use a reverse proxy to access HA, or perhaps have other tweaks to your network setup, the URL may need manual tweaks.  If your HA URL is different from the guessed URL, replace the Home Assistant base URL with the value template on the end and make sure there is no slash after the hostname or port.
 
-Use of the still image URL is not absolutely required, but is highly recommended as it provides a better experience in the Home Assistant UI, however, it's important to note that snapshot support must be enabled on the camera for this capability to work correctly.  Basically, the way it works is by using the snapshot images as the still image for the RTSP camera entities.
+**Example:**
+**Home Assistant UI:** https://myha.mydomain.local/
+**Guessed URL:** http://localhost:8123/{{ states.camera.front_porch_snapshot.attributes.entity_picture }}
+**Correct URL:** https://myha.mydomain.local{{ states.camera.front_porch_snapshot.attributes.entity_picture }}.
 
-Once you have the stream source and still image URL then configuration for Ring cameras via ring-mqtt is simply a matter of adding a generic camera and providing the required information to the configuration wizard for the Generic Camera.  General steps are as follows:
+If HTTPS is in use with self-signed certificates or where the URL does not match the hostname of the certificate, then you will need to uncheck the `Verify SSL certificate` option in the UI, however, this should not be required if you use the correct hostname with an "real" certificate (for example from Let's Encrypt).
+
+Once you have the stream source and still image URL then configuration for Ring cameras via ring-mqtt is simply use the UI to add a Gneric Camera device and provide the required information to the configuration wizard.  General steps are as follows:
 
 1. From the Home Assistant **Devices** list select the Camera to be added
 2. Select the **Info** sensor and, on the pop-up window click the **Control** icon in the upper right corner
