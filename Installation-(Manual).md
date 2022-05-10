@@ -28,9 +28,7 @@ This will install all of the required node dependencies.
 Prior to running the container for the first time you should edit the <host_path>/config.json file with the appropriate information.  See [Global Configuration Options](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#global-configuration-options) for details on the available settings.
 
 ### Authentication
-Ring has made two factor authentication (2FA) mandatory thus the script now only supports this authentication method.  Using 2FA requires acquiring a refresh token using either the built-in web UI or the provided get-ring-token.js CLI tool.  Either method will prompt for account information and 2FA code, acquire the token and save it to the ring-state.json file.  From this point new tokens are updated automatically in the state file.  The two following methods are available for acquiring a token:
-
-There are two primary ways to acquire this token:
+Two factor authentication (2FA) is mandatory for accessing the Ring API.  Using 2FA requires acquiring a refresh token using either the built-in web UI or the provided init-ring-mqtt.js CLI tool.  Either method will prompt for account information and 2FA code, acquire the token and save it to the ring-state.json file after which new tokens are requested and updated automatically in the state file.
 
 #### Primary Method  
 If the script is started and the ring_token config parameter is empty, it will start a small web service at http://<ip_of_server>:55123.  Simply navigate to this URL with your browser, enter your Ring account username/password and then 2FA code, and, if authentication is successful, the token will be saved and the script will connect to Ring and continue.
