@@ -1,4 +1,4 @@
-In addition to the `mqtt_url` option, which provides the information needed to connect to the MQTT broker, including full support for TLS encrypted connections, there is an additional advanced option `mqtt_options` that allows a comma separated list of options that will be passed to the MQTT.js client library during connection.  These options can be used for advanced scenarios such as self-signed certificates, client-based certificate authentication, and ignoring invalid certificates, some of the most popular options are:
+In addition to the `mqtt_url` option, which provides the basic information needed to connect to the MQTT broker, including full support for TLS encrypted connections, there is an advanced setting `mqtt_options` that accepts a comma separated list of options that will be parsed and passed to the MQTT.js client library as a JSON options object.  These options can be used for advanced scenarios such as the use of self-signed certificates or for certificate based authentication.  Below are some of the most commonly used advanced options:
 
 | Option | Description |
 |---|---|
@@ -13,4 +13,4 @@ Other options should be possible but have not been widely tested.  To use these 
 
 `--rejectUnauthorize=false, --ca=/path/to/ca.pem, --cert=/path/to/cert.pem, --key=/path/to/private.key, --passphase='my_private_key_password'`
 
-This parameters will be read and parsed into a json options object.  Boolean string values will be converted to proper booleans, and file paths will be parsed and contents read into a buffer object as required prior to passing them to MQTT.js.
+Boolean string values will be converted to proper booleans, and options which require paths to a file will be parsed and the file contents read into a buffer object prior to passing the values to MQTT.js.
