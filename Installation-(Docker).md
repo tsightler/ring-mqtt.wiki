@@ -1,4 +1,3 @@
-## Docker Install
 For Docker installation, please read this document entirely as it covers important configuration steps that are required prior to running the Docker image.
 
 Starting with version 5.x, all installation methods store configuration and state data in two separate files.  The `config.json` file stores global configuration options needed for startup, while the `ring-state.json` file contains run-time generated state data such as the current refresh token, generated systemId, and device specific configuration options and generally should not be edited by hand.  Because of this requirement, the Docker installation method now **_requires_** a persistent volume from the host to be mapped to /data within the container.
@@ -8,7 +7,8 @@ Before the first run of the ring-mqtt image, select a source path on the Docker 
 ### Configuration Options
 | Config Option | Description | Default |
 | --- | --- | --- |
-| mqtt_url | URL for connecting to MQTT server.  Example: mqtts://user:password@my-mqtt-host:8883 (TLS encryption with username/password authentication) | mqtt://localhost:1883 |
+| mqtt_url | URL for connecting to MQTT server.  Example with TLS encryption and username/password authentication: mqtts://user:password@my-mqtt-host:8883 | mqtt://localhost:1883 |
+| mqtt_options | Comma separated list of options that will be passed to MQTT.js client library.  Mostly useful for self-signed certificates or certificate based authentiation See [MQTT Advanced Options](https://github.com/tsightler/ring-mqtt/wiki/MQTT-Advanced-Options) for more details. |
 | enable_cameras | Default false since the native Ring component for Home Assistant supports cameras, set to true to enable camera/chime support in this add-on.  Access to Chimes cannot be granted to shared users so Chime support requires use of the primary Ring account. | false |
 | livestream_user | Specify a password for RTSP connections.  Highly recommended if the RTSP port for external media player access is enabled.  The livestream_password option must also be defined or this option is ignored. | blank |
 | livestream_pass | Specify a password for RTSP connections.  Highly recommended if the RTSP port for external media player access is enabled.  The livestream_user option must also be defined or this option is ignored. | blank |
