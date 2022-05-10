@@ -1,4 +1,4 @@
-### Video Streaming
+## Video Streaming
 
 **Q) Why do streams keep running for ~5 minutes after viewing them in Home Assistant?**  
 **A)** Home Assistant keeps streams running in the background for ~5 minutes even when they are no longer viewed and, even if you stop the stream, Home Assistant will continue to reconnect until the 5 minute timeout.  You can work around this by using the RTSPtoWebRTC component which has a 30 second timeout, but has other negative side effects like being difficult to use when outside of your network.
