@@ -13,6 +13,8 @@
 | ring_topic | The top level topic for all device state and command topics | ring |
 | location_ids | Array of location Ids in format: ["loc-id", "loc-id2"], see [Limiting Locations](#limiting-locations) for details | blank |
 
+### Limiting Locations
+By default, this script will discover and monitor enabled devices across all locations to which the specified account has access, even shared locations.  During startup all locations must be initially online or the script will wait forever until those locations are reachable.  To limit monitored locations it's possible to create a separate account and assign only the desired resources to it, or to pass the specific location IDs using the appropriate config option.  To get the location id from the Ring website simply login to [Ring.com](https://ring.com/users/sign_in) and look at the address bar in the browser. It will look similar to `https://account.ring.com/account/dashboard?l=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with the last path element being the location id (the id is after "?l=").
 
 ## Additional Feature Details
 ### Snapshot Options
@@ -46,9 +48,6 @@ Each alarm sensor includes a bypass mode selector that allows the bypass behavio
 | always | The sensor will be bypassed during an arming attempt, regardless of its existing state. |
 
 The contact, zone and tilt sensors support all three modes, while motion and glassbreak sensors support only the Never and Always modes.
-
-### Limiting Locations
-By default, this script will discover and monitor enabled devices across all locations to which the specified account has access, even shared locations.  During startup all locations must be initially online or the script will wait forever until those locations are reachable.  To limit monitored locations it's possible to create a separate account and assign only the desired resources to it, or to pass the specific location IDs using the appropriate config option.  To get the location id from the Ring website simply login to [Ring.com](https://ring.com/users/sign_in) and look at the address bar in the browser. It will look similar to `https://account.ring.com/account/dashboard?l=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with the last path element being the location id (the id is after "?l=").
 
 ### Volume Control
 Volume Control is supported for Ring Keypads and Base Stations.  Note that Ring shared users do not have access to control the Base Station volume so, if you want to control the Base Station volume using this integration, you must generate the refresh token using the primary Ring account.  During startup the system attempts to detect if the account can control the base station volume and only shows the volume control if it determines the account has access.  This is a limitation of the Ring API as even the official Ring App does not offer volume control to shared users.
