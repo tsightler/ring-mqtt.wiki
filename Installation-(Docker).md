@@ -2,22 +2,7 @@ For Docker installation, please read this document entirely as it covers importa
 
 Starting with version 5.x, all installation methods store configuration and state data in two separate files.  The `config.json` file stores global configuration options needed for startup, while the `ring-state.json` file contains run-time generated state data such as the current refresh token, generated systemId, and device specific configuration options and generally should not be edited by hand.  Because of this requirement, the Docker installation method now **_requires_** a persistent volume from the host to be mapped to /data within the container.
 
-Before the first run of the ring-mqtt image, select a source path on the Docker host to store the persistent data.  The examples below use `/etc/ring-mqtt` on the host, but it can be any path which Docker can access and to which it has read/write/create permissions.  After creating the desired path, download the default [config.json](https://raw.githubusercontent.com/tsightler/ring-mqtt/main/config.json) file and save it to that path.  Once saved, edit the file to set the required configuration options as appropriate to your environment.  See [Configuration Options](#configuration-options) below for details on the available options.
-
-### Configuration Options
-| Config Option | Description | Default |
-| --- | --- | --- |
-| mqtt_url | URL for connecting to MQTT server.  Example with TLS encryption and username/password authentication: mqtts://user:password@my-mqtt-host:8883 | mqtt://localhost:1883 |
-| mqtt_options | Comma separated list of options that will be passed to MQTT.js client library.  Mostly useful for self-signed certificates or client side certificate authentication. See [MQTT Advanced Options](https://github.com/tsightler/ring-mqtt/wiki/MQTT-Advanced-Options) for more details. | blank |
-| livestream_user | Specify a password for RTSP connections.  Highly recommended if the RTSP port for external media player access is enabled.  The livestream_password option must also be defined or this option is ignored. | blank |
-| livestream_pass | Specify a password for RTSP connections.  Highly recommended if the RTSP port for external media player access is enabled.  The livestream_user option must also be defined or this option is ignored. | blank |
-| disarm_code | Used only with Home Assistant, when defined this option causes the Home Assistant Alarm Control Panel integration to require entering this code to disarm the alarm | blank |
-| enable_cameras | Default false since the native Ring component for Home Assistant supports cameras, set to true to enable camera/chime support in this add-on.  Access to Chimes cannot be granted to shared users so Chime support requires use of the primary Ring account. | false |
-| enable_modes | Enable support for Location Modes for sites without a Ring Alarm Panel | false |
-| enable_panic | Enable panic buttons on Alarm Control Panel device | false |
-| hass_topic | The topic to monitor for Home Assistant restarts (MQTT birth/last will messages) | homeassistant/status |
-| ring_topic | The top level topic for all device state and command topics | ring |
-| location_ids | Array of location Ids in format: ["loc-id", "loc-id2"], see [Limiting Locations](#limiting-locations) for details | blank |
+Before the first run of the ring-mqtt image, select a source path on the Docker host to store the persistent data.  The examples below use `/etc/ring-mqtt` on the host, but it can be any path which Docker can access and to which it has read/write/create permissions.  After creating the desired path, download the default [config.json](https://raw.githubusercontent.com/tsightler/ring-mqtt/main/config.json) file and save it to that path.  Once saved, edit the file to set the required configuration options as appropriate to your environment.  See [Global Configuration Options](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#global-configuration-options) for details on the available options.
 
 ### Pull the Docker Image
 While it is possible to build the image locally from the included Dockerfile, it is recommended to install and update by pulling the official image directly from Docker Hub.  To pull the image manually without running the container, simply issue the following command:
