@@ -17,7 +17,7 @@ The exact steps to adapt the configuration will vary based on the installation m
 After making the required configuration changes review the [functional changes](functional-changes) section to learn more about important changes in behavior vs prior versions.
 
 ### Home Assistant Addon Install
-Upgrading to ring-mqtt v5.x will revert to automatic MQTT service discovery with the default mqtt_url value of `mqtt://auto_username:auto_password@auto_hostname`.  If automatic settings were used previously, then simply remove the legacy MQTT settings and save the config file.  If manual MQTT settings were in use previously those settings will need to be migrated to the mqtt_url format manually prior to removing the MQTT legacy settings.  For example, if you previously had settings like this:
+Upgrading to ring-mqtt v5.x will revert the MQTT configuration to use automatic MQTT service discovery with the default mqtt_url value of `mqtt://auto_username:auto_password@auto_hostname`.  If automatic MQTT settings were working previously then this should lead to no changes and it's possible to simply remove the legacy MQTT settings and save the updated configuration.  If manual MQTT settings were in use prior to the upgrade, those settings will require manual migration to the new mqtt_url format prior to removing the MQTT legacy settings.  For example, if you previously had settings like this:
 ```
 mqtt_host: 192.168.1.180
 mqtt_port: 11883
