@@ -1,4 +1,4 @@
-# Upgrade Overview
+# Overview
 The 5.x release of ring-mqtt includes a number of changes that will likely require manual steps to return an upgraded system to a fully operational state.  These changes are broken down below into [configuration](#configuration-changes) and [functional](#functional-changes) changes so please read each section carefully to understand the differences.
 
 ## Configuration Changes
@@ -57,7 +57,8 @@ Previously snapshot mode was a global configuration that applied to all cameras 
 ### Arming Bypass Mode
 Prior versions of ring-mqtt provided a switch to enable a global arming bypass mode.  When this switch was turned on any faulted sensors would be automatically bypassed during arming functions.  This switch has been removed and the functionality replaced with a new "Bypass Mode Selector" on individual alarm sensors that allows selecting specific bypass behavior.  The available modes for most sensors are "Never", "Faulted", and "Always" (motion and glassbreak sensors support only "Never" and "Always").  "Never" means a sensor will never by bypassed during arming, "Faulted" means a sensor will be bypassed if it is in faulted state during arming, and "Always" means the sensor will be bypassed during arming regardless of state.  Please adjust any automations to take advantage of the new behavior.
 
-### 
+### Smart Lighting On Duration
+Previous versions of ring-mqtt used the global setting `beam_duration` to set the duration Smart Lights would remain on when powered on via ring-mqtt.  This value is now available on a per-device level and will be remembered as part of device state.  The default value is "0" which means to use the default timeout or the last duration the device was turned on in the app.
 
 
 
