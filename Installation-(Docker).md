@@ -24,7 +24,7 @@ docker run -it --rm --mount type=bind,source=<host_path>,target=/data --entrypoi
 **!!! Important Note regarding the security of your refresh token !!!**  
 The refresh token provides complete access to your Ring account without requiring any additional account information so be sure to protect your system from access by unauthorized parties.
 
-### Set Global Configuration Options
+### Set Configuration Options
 Prior to running the container for the first time you should edit the <host_path>/config.json file with the appropriate information.  See [Global Configuration Options](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#global-configuration-options) for details on the available settings.
 
 ### Docker Run
