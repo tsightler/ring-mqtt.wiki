@@ -56,7 +56,7 @@ services:
  ```
 
 ### Device Level Options
-Review [Device Level Options](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#device-level-options) to customize individual behavior of cameras, smart lighting and various other features.
+Once ring-mqtt is running review the [Device Level Options](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#device-level-options) to customize individual behavior of cameras, smart lighting and various other features.
 
 ### Docker Specific Features
 #### External RTSP Server Access
