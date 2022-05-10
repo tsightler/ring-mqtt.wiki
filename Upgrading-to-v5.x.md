@@ -48,7 +48,16 @@ When used with a manual local installation the existing configuration file will 
 ### Push Notifications
 Prior versions of ring-mqtt used a polling method to detect ding and motion events every 2 seconds.  While this method was reliable, it was not as responsive as the push notification used for fast notifications in the Ring app and also was missing capabilities, such as the ability to get the UUID of the snapshot image included with those notifications.  Starting with v5.x push notifications are now used for this, however this does introduce some changes of behavior:
 
-1) Previously, ding/motion events would be detected in ring-mqtt regardless of smart notification settings in the app.  However, with push notifications  
+1) Push notifications to ring-mqtt use the same settings as the Ring app.  If, for example, Smart Alerts are enabled and notifications for "Other Motion" events are disabled, these notifications will also not be received by ring-mqtt.
+2) For battery/low-power cameras which cannot take snapshots while recording, ring-mqtt uses the image UUID from the notification to retrieve the snapshot from Ring.  This requires a Ring Protect subscription and for the Rich Notifications feature to be enabled.
+
+### Snapshot Mode Settings
+Previously snapshot mode was a global configuration that applied to all cameras and, while the snapshot interval could be set per-camera, the interval would not be remembered during restart and had to be constantly reset.  With 5.x the global option has been removed and the snapshot mode and interval settings are now configured per-camera and will be remembered across restarts.  The default snapshot mode is now "Auto" which enables both interval and motion snapshots for high-power cameras, but enables only motion snapshots for low-power/battery powered cameras to avoid battery drain, however, any mode can be selected for any camera and settings will be remembered across restarts.
+
+### Arming Bypass Mode
+Prior versions of ring-mqtt provided a switch to enable a global arming bypass mode.  When this switch was turned on any faulted sensors would be automatically bypassed during arming functions.  This switch has been removed and the functionality replaced with a new "Bypass Mode Selector" on individual alarm sensors that allows selecting specific bypass behavior.  The available modes for most sensors are "Never", "Faulted", and "Always" (motion and glassbreak sensors support only "Never" and "Always").  "Never" means a sensor will never by bypassed during arming, "Faulted" means a sensor will be bypassed if it is in faulted state during arming, and "Always" means the sensor will be bypassed during arming regardless of state.  Please adjust any automations to take advantage of the new behavior.
+
+### 
 
 
 
