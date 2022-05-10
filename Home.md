@@ -25,9 +25,6 @@ Please read the detailed [video streaming documentation](https://github.com/tsig
 **!!!! Important note regarding camera support !!!!**    
 The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming CCTV cameras.  Ring cameras are designed to work with Ring cloud servers for on-demand streaming based on detected events (motion/ding) or interactive viewing.  Even when using ring-mqtt, all streaming still goes through Ring cloud servers and is not local.  Attempting to leverage this project for continuous streaming is not a supported use case and attempts to do so will almost certainly end in disappointment, this includes use with NVR tools like Frigate, Zoneminder or others and there are significant functional side effects to doing so, most notably loss of motion/ding events while streaming (Ring cameras only send alerts when they are not actively streaming/recording).
 
-## MQTT Topics
-MQTT topics are built consistently during each startup.  The easiest way to determine the device topics is to run the script with debug output.  More details about the topic format for all devices is available in [Device MQTT Topics](https://github.com/tsightler/ring-mqtt/wiki/Device-MQTT-Topics).
-
 ## Supported Devices and Features
 - Full support for 2FA including embedded web based authentication app (addon and standalone installs only, Docker includes a simple CLI)
 - Supports the following devices and features:
