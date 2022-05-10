@@ -1,0 +1,1 @@
+Starting with ring-mqtt 5.x not only does the MQTT URL connect string support TLS, but you can also pass additional options to the MQTT.js client 
