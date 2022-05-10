@@ -18,19 +18,21 @@ After making the required configuration changes review the [functional changes](
 
 ### Home Assistant Addon Install
 Upgrading to ring-mqtt v5.x will revert to automatic MQTT service discovery with the default mqtt_url value of `mqtt://auto_username:auto_password@auto_hostname`.  If automatic settings were used previously, then simply remove the legacy MQTT settings and save the config file.  If manual MQTT settings were in use previously those settings will need to be migrated to the mqtt_url format manually prior to removing the MQTT legacy settings.  For example, if you previously had settings like this:
-
-`mqtt_host: 192.168.1.180`
-`mqtt_port: 11883`
-`mqtt_user: mqtt_user`
-`mqtt_password: myMqttAuth`
-
+```
+mqtt_host: 192.168.1.180
+mqtt_port: 11883
+mqtt_user: mqtt_user
+mqtt_password: myMqttAuth
+```
 Then it will need to become the following:
-
-`mqtt_url: mqtt://mqtt_user:myMqttAuth@192.168.1.180:11883`
+```
+mqtt_url: mqtt://mqtt_user:myMqttAuth@192.168.1.180:11883
+```
 
 Note that individual URL fields can be left at the default values to get automatic configuration for those specific fields.  For example, to use a manual username/password with TLS enabled MQTT on the default port with the built in Mosquitto addon the following configuration is valid:
-
-`mqtt_url: mqtts://mqtt_user:myMqttAuth@auto_hostname`
+```
+mqtt_url: mqtts://mqtt_user:myMqttAuth@auto_hostname
+```
 
 With this URL the hostname and port will be automatically detected via the HA services API, but the username and password will use the manually configured values.
 
