@@ -4,7 +4,7 @@ Manual installation is possible; however, this method is not regularly tested an
 ### Installation
 #### Pre-requisites
 - NodeJS version should be 16.14.0 or later (latest LTS version is recommended).  It's possible this code might run on 14.17.0 and later versions, however, no testing has been completed on versions older than the recommended version.
-- [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server) v0.18.0 or later should be installed and available in the system path.  You will need to download the appropriate binary for your architecture and place the file somewhere in the system path (/usr/local/bin is a common location). 
+- [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server) v0.18.2 or later should be installed and available in the system path.  You will need to download the appropriate binary for your architecture and place the file somewhere in the system path (/usr/local/bin is a common location). 
 - The Mosquitto clients package (mosquitto_sub/mosquitto_pub) must be installed.  These clients should be available via the package manager on most distributions (Ubuntu/Debian: "sudo apt install mosquitto-clients")
 - The jq package must be installed.  This package should be available via the OS package manager on most distributions (Ubuntu/Debian: "sudo apt install jq").
 
