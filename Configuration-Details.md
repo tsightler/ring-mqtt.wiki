@@ -16,8 +16,8 @@
 ### Limiting Locations
 By default ring-mqtt will discover and monitor enabled devices across all locations to which the specified account has access, even shared locations.  During startup all locations must be initially online or the script will wait forever until those locations are reachable.  To limit monitored locations it's possible to create a separate account and assign only the desired resources to it, or to pass the specific location IDs using the appropriate config option.  To get the location id from the Ring website simply login to [Ring.com](https://ring.com/users/sign_in) and look at the address bar in the browser. It will look similar to `https://account.ring.com/account/dashboard?l=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with the last path element being the location id (the id is after "?l=").
 
-## Additional Feature Details
-### Snapshot Options
+## Device Level Options
+### Camera Snapshots
 Ring-mqtt has the ability to take still image snapshots based on motion events or at specific intervals.  These images can be automatically displayed in many home automation platforms, such as Home Assistant, via a camera entity/device.  Please note that these are not live action as MQTT is limited in this regard, however, even these snapshots can be quite useful.  The snapshot mode can be set per-camera and will be remembered as part of the device state, the following modes are available:
 
 | Mode | Description |
