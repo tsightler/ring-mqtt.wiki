@@ -3,8 +3,7 @@ The Home Assistant addon repository must be added to the native Home Assistant a
 
 **This add-on requires a working MQTT broker.  Configuring Home Assistant MQTT support is outside of the scope of this document but the standard Home Assistant Mosquitto integration along with the Mosquitto MQTT add-on is the recommended configuration.**
 
-To install this addon follow these steps:
-
+### Installation
 1) Navigate to the add-on store in the Home Assistant UI (**Supervisor** in the left menu, then **Add-on Store** on the top tab)
 2) Select the three vertical dots in the upper right-hand corner and select repositories
 3) In the **Manage add-on repositories** screen enter the URL for this projects Github page (https://github.com/tsightler/ring-mqtt-ha-addon) and click add
