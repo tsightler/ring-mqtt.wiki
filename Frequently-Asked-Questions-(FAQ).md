@@ -4,7 +4,7 @@
 **A)** Versions of ring-mqtt prior to 5.x used a polling method to detect events.  While this method was somewhat slow and heavy handed, it was reliable and would detect all motion/ding events even if notifications for those events were disabled in the Ring app (although it would not detect if motion detection was completely disabled).  The 5.x a later versions of ring-mqtt use ring-client-api v11.x which has removed the old polling interface and now relies on push notifications.  Push notifications are much faster and very reliable, but if you use Ring app features such as Smart Notifications to restrict which notifications are received, this will also limit the events which get sent to ring-mqtt as well.  If you want ring-mqtt to receive all notifications they must be fully enabled in the Ring app.
 
 ### Hardware
-**Q) What are "low-power" vs "high-power" cameras  
+**Q) What are "low-power" vs "high-power" cameras**  
 **A)** This is more difficult to answer than it would at first appear.  Ring cameras can operate in either "low-power" mode, which is commonly used for battery powered devices, or "high-power" mode, which is mostly for line or PoE powered devices.  Some cameras can operate in either mode, for example, a stick-up Cam may support battery or line powered mode, or have supplemental solar power.  In general, if a device is powered by battery or a non-fixed power source (solar, for example) it is considered a low-power device.  Doorbells which have a battery but "trickle charge" are low power, as is the low-end Video Doorbell Wired, even though it doesn't actually have a battery.  The Video Doorbell Pro modes are "high-power" devices.
 
 **Q) What is the difference between "low-power" vs "high-power" cameras**  
