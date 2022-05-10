@@ -17,7 +17,7 @@ Docker is the recommended installation method.  While it's completely possible t
 [Advanced/Manual Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Manual)) **<-- Possible, but you will be largely on your own**
 
 ## Camera configuration
-Please read the detailed [camera documentation](https://github.com/tsightler/ring-mqtt/wiki/Video-Streaming-Support) for more information on video streaming configuration.
+Please read the detailed [video streaming documentation](https://github.com/tsightler/ring-mqtt/wiki/Video-Streaming) for more information on configuring cameras for streaming of live and recorded events.
 
 **!!!! Important note regarding camera support !!!!**    
 The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming CCTV cameras.  Ring cameras are designed to work with Ring cloud servers for on-demand streaming based on detected events (motion/ding) or interactive viewing.  Even when using ring-mqtt, all streaming still goes through Ring cloud servers and is not local.  Attempting to leverage this project for continuous streaming is not a supported use case and attempts to do so will almost certainly end in disappointment, this includes use with NVR tools like Frigate, Zoneminder or motionEye as well as others.
