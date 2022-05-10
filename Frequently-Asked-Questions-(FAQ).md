@@ -1,5 +1,20 @@
-## Video Streaming
+## Cameras/Doorbells
+### Event (Motion/Ding) Notifications
+**Q) Why am I not receiving notifications that worked previously**  
+**A)** Versions of ring-mqtt prior to 5.x used a polling method to detect events.  While this method was somewhat slow and heavy handed, it was reliable and would detect all motion/ding events even if notifications for those events were disabled in the Ring app (although it would not detect if motion detection was completely disabled).  The 5.x a later versions of ring-mqtt use ring-client-api v11.x which has removed the old polling interface and now relies on push notifications.  Push notifications are much faster and very reliable, but if you use Ring app features such as Smart Notifications to restrict which notifications are received, this will also limit the events which get sent to ring-mqtt as well.  If you want ring-mqtt to receive all notifications they must be fully enabled in the Ring app.
 
+### Hardware
+**Q) What are "low-power" vs "high-power" cameras  
+**A)** This is more difficult to answer than it would at first appear.  Ring cameras can operate in either "low-power" mode, which is commonly used for battery powered devices, or "high-power" mode, which is mostly for line or PoE powered devices.  Some cameras can operate in either mode, for example, a stick-up Cam may support battery or line powered mode, or have supplemental solar power.  In general, if a device is powered by battery or a non-fixed power source (solar, for example) it is considered a low-power device.  Doorbells which have a battery but "trickle charge" are low power, as is the low-end Video Doorbell Wired, even though it doesn't actually have a battery.  The Video Doorbell Pro modes are "high-power" devices.
+
+**Q) What is the difference between "low-power" vs "high-power" cameras**  
+**A)** The primary difference is in capability to take snapshots.  While "high-power" devices can take a snapshot at any time and will generally respond to a snapshot request in less than on second, the "low-power" devices can take significantly longer to "wake" from low-power mode to take a snapshot and, more importantly, cannot take a snapshot at all when they are recording/live streaming.  Taking snapshots on an interval with a "low-power" camera will use potentially significantly more battery due to the wakeup from power-save mode and delay prior to returning to this mode thus you should not use high intervals for snapshots with low-power cameras that are exclusively on battery unless you are OK with more frequent battery swaps.
+
+### Snapshots
+**Q) Why am I unable to get motion snapshots from my camera**  
+**A)** The most likely cause of this behavior is use with a "low-power" mode camera.  These cameras cannot take a snapshot while recording and, since a motion event generally starts a recording, it's not possible to retrieve a snapshot after the motion event has been detected.  Because of this, ring-mqtt attempts to use the image UUID included in the push notification to retrieve the notification snapshot (the same snapshot used in rich notifications on the Ring app) for motion events, however, this feature requires at least the basic [Ring Protect Plan](https://ring.com/protect-plans) subscription.  If the account has no subscription, or Rich Notifications have not been enabled for the device, then ring-mqtt will not be able to retrieve a snapshot image on motion.
+
+### Video Streaming
 **Q) Why do streams keep running for ~5 minutes after viewing them in Home Assistant?**  
 **A)** Home Assistant keeps streams running in the background for ~5 minutes even when they are no longer viewed and, even if you stop the stream, Home Assistant will continue to reconnect until the 5 minute timeout.  You can work around this by using the RTSPtoWebRTC component which has a 30 second timeout, but has other negative side effects like being difficult to use when outside of your network.
 
