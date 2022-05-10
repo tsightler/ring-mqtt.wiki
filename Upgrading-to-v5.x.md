@@ -14,6 +14,8 @@ The exact steps to adapt the configuration will vary based on the installation m
 
 [Manual Install](manual-install)
 
+After making the required configuration changes review the [functional changes](functional-changes) section to learn more about important changes in behavior vs prior versions.
+
 ### Home Assistant Addon Install
 Upgrading to ring-mqtt v5.x will revert to automatic MQTT service discovery with the default mqtt_url value of `mqtt://auto_username:auto_password@auto_hostname`.  If automatic settings were used previously, then simply remove the legacy MQTT settings and save the config file.  If manual MQTT settings were in use previously those settings will need to be migrated to the mqtt_url format manually prior to removing the MQTT legacy settings.  For example, if you previously had settings like this:
 
@@ -44,6 +46,9 @@ When used with a manual local installation the existing configuration file will 
  
 ## Functional Changes
 ### Push Notifications
+Prior versions of ring-mqtt used a polling method to detect ding and motion events every 2 seconds.  While this method was reliable, it was not as responsive as the push notification used for fast notifications in the Ring app and also was missing capabilities, such as the ability to get the UUID of the snapshot image included with those notifications.  Starting with v5.x push notifications are now used for this, however this does introduce some changes of behavior:
+
+1) Previously, ding/motion events would be detected in ring-mqtt regardless of smart notification settings in the app.  However, with push notifications  
 
 
 
