@@ -34,9 +34,7 @@ docker run -it --rm --mount type=bind,source=/etc/ring-mqtt,target=/data --entry
 ```
 
 **!!! Important Note regarding the security of your refresh token !!!**  
-Using 2FA authentication opens up the possibility that, if the environment running ring-mqtt is compromised, an attacker can acquire the refresh token and use this to authenticate to your Ring account without knowing your username/password and completely bypassing the standard 2FA protections.  Please secure your environment carefully.
-
-Because of this added risk, it can be a good idea to create an account dedicated for use with ring-mqtt and provide that account with access only to the specific devices that it should be able to control.  This allows actions performed by ring-mqtt to be easily audited since they will show up in activity logs with their own name instead of that of the primary account.  However, when using a shared account, there are some limitations as Ring does not allow certain devices and functions to be granted access to these accounts, thus, when using a shared account, support for Chimes, Smart Lighting groups, and Base Station volume control will not function.
+Be sure to restrict access to your system as any user that gets access to the refresh token can authenticate to the associated Ring account with no other credentials.
 
 ### Docker Run
 Now that the initial configuration is complete and the refresh token has been generated, it's time to start the container by issuing the appropriate "docker run" command as follows:
