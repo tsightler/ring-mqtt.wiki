@@ -2,7 +2,7 @@
 The 5.x release of ring-mqtt includes a number of changes that will likely require manual steps to return an upgraded system to a fully operational state.  These changes are broken down below into [configuration](#configuration-changes) and [functional](#functional-changes) changes so please read each section carefully to understand the differences.
 
 ## Configuration Changes
-The 5.x release of ring-mqtt uses the more flexible `mqtt_url` option to define the MQTT connection parameters vs separate options for MQTT host/port/user/password as in previous version.  This option uses a standard MQTT URL format `mqtt(s)://[username[:password]@]host[:port]` which allows the required connection information to be specified as a single option.  The port number is optional and, if not present, defaults to 1883 for non-encrypted connections (mqtt://) and 8883 for TLS encrypted connections (mqtts://).
+The 5.x release of ring-mqtt uses the more flexible `mqtt_url` option to define the MQTT connection parameters vs separate options for MQTT host/port/user/password as in previous version.  This option uses the standard MQTT URL format `mqtt(s)://[username[:password]@]host[:port]` which allows the required connection information to be specified as a single option.  The port number is optional and, if not present, defaults to 1883 for non-encrypted connections (mqtt://) and 8883 for TLS encrypted connections (mqtts://).
 
 There is also now an "mqtt_options" configuration parameter which accepts a comma separate list of advanced options that can be used for self-signed certificates, certificate based client authentication, or other advanced MQTT client options accepted by the MQTT.js library.  See MQTT Advanced Settings for more details.
 
