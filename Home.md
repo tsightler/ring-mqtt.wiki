@@ -8,8 +8,9 @@ The code is written primarily in JavaScript and leverages the excellent [ring-cl
 Home Assistant style automatic MQTT discovery is supported which allows for easy integration with minimal configuration (requires the Home Assistant Mosquitto/MQTT integration to be enabled).  For those using Home Assistant OS, or other supervised Home Assistant installations, there a second small project packaging the official ring-mqtt Docker image as a [Home Assistant Addon](https://github.com/tsightler/ring-mqtt-ha-addon) which allows installing Ring-MQTT directly via the native add-on store capabilities (not HACS).
 
 ## Installation
-For those not able to use the Home Assistant Addon, the Docker installation method is highly recommended.  While it's completely possible to install this code locally on any Linux systems, it requires manually satisfying pre-requisites, copying systemd unit files, registering the service, etc.  While I attempt to provide steps to perform this method of installation, I no longer test this install method regularly so users leveraging this method will be mostly left to their own to solve problems with versions and dependencies, although I will happily take updates to the documentation for these steps. 
- Please read the documentation for your preferred install method below for details on the require installation steps and configuration:
+For users of Home Assistant OS or Home Assistant Supervised, it's recommended to use the Home Assistant Addon installation.  For all other users the Docker installation method is highly recommended.  While it's completely possible to install this code locally on any Linux system, it requires manually satisfying pre-requisites, configuring systemd unit files, registering the service, etc.  While the manual installation method covers these steps at a high level, this method is no longer regularly tested so users leveraging this method will mostly have to solve problems with versions and dependencies on their own. 
+
+Click the link for the preferred installation method for specific instructions:
 
 Note: This project supports only Linux platforms and will not run properly on Windows!
 
