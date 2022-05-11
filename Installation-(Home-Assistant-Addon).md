@@ -20,7 +20,7 @@ Two factor authentication (2FA) is mandatory with and requires authentication to
 Once ring-mqtt is running review the [Device Level Options](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#device-level-options) to customize individual behavior of cameras, smart lighting and various other features.
 
 ### Docker Specific Features
-####External RTSP Server Access
+#### External RTSP Server Access
 By default, the RTSP server included with this addon is exposed only for use within the Home Assistant environment.  If desired, it is possible to allow external clients to connect to the RTSP server by exposing the RTSP port.  To access this setting select the **Configuration** tab in the addon and scroll down to the **Network** settings and select the port to expose the server on (default is 8554).
 
 #### Branch Selection
