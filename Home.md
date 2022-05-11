@@ -16,7 +16,7 @@ For users of Home Assistant OS or Home Assistant Supervised, it's recommended to
 
 [Manual Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Manual)) **<-- Possible, but largely self-supported**
 
-**Important Note:** This project supports only Linux platforms and will not run properly on Windows!
+**Note:** This project supports only Linux platforms and will not run properly on Windows!
 
 ## Camera configuration
 Please read the detailed [video streaming documentation](https://github.com/tsightler/ring-mqtt/wiki/Video-Streaming) for more information on configuring cameras for streaming of live and recorded events.
