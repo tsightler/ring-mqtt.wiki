@@ -10,7 +10,7 @@ Home Assistant style automatic MQTT discovery is supported which allows for easy
 ## Installation
 For users of Home Assistant OS or Home Assistant Supervised, it's recommended to use the Home Assistant Addon installation.  For all other users the Docker installation method is highly recommended.  While it's completely possible to install this code locally on any Linux system, it requires manually satisfying pre-requisites, configuring systemd unit files, registering the service, etc.  While the manual installation method covers these steps at a high level, this method is no longer regularly tested so users leveraging this method will mostly have to solve problems with versions and dependencies on their own. 
 
-**!!!! Important Note: This project supports only Linux platforms and will not run properly on Windows !!!!**
+**Important Note:** This project supports only Linux platforms and will not run properly on Windows!
 
 [Home Assistant Addon Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Home-Assistant-Addon)) **<-- For users running Home Assistant OS or Home Assistant Supervised**
 
