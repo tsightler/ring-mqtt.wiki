@@ -65,7 +65,9 @@ When using the camera support for video streaming the Docker container will also
 To expose the RTSP port externally, simply add the standard Docker port options to your run command, something like "-p 8554:8554" would allow external media player clients to access the RTSP server on TCP port 8554.
 
 #### Branch Selection
-The branch selection feature allows for easy, temporary testing of the latest development code from the development branch of ring-mqtt by pulling the latest code directly from GitHub, without requiring the installation of a new image.  This feature is primarily designed to simplify testing of newer code for users of the Home Assistant addon, but Docker users can leverage it as well.  To use this feature, simply set the **BRANCH** environment variable while running the container:
+The branch selection feature allows for easy, temporary testing of the latest development code from the development branch of ring-mqtt by pulling the latest code directly from GitHub, without requiring the installation of a new image.  This feature is primarily designed to simplify testing of newer code for users of the Home Assistant addon, but Docker users can leverage it as well.
+
+To use this feature, simply set the **BRANCH** environment variable while running the container:  
 **BRANCH="latest"**  
 When this option is set, the container startup scripts will fetch the latest code from the Github **master** branch prior to starting ring-mqtt  
 **BRANCH="dev"**  
