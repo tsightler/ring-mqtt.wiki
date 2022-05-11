@@ -13,7 +13,7 @@ For those not able to use the Home Assistant Addon, the Docker installation meth
 
 Note: This project supports only Linux platforms and will not run properly on Windows!
 
-[Home Assistant Addon Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Addon)) **<-- For users running Home Assistant OS or Home Assistant Supervised**
+[Home Assistant Addon Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Home-Assistant-Addon)) **<-- For users running Home Assistant OS or Home Assistant Supervised**
 
 [Docker Install](https://github.com/tsightler/ring-mqtt/wiki/Installation-(Docker)) **<-- Fully supported and highly preferred**
 
