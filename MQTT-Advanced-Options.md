@@ -11,6 +11,6 @@ In addition to the `mqtt_url` option, which provides the basic information neede
 
 Other options should be possible but have not been widely tested.  To use these simply combine the required parameters into a comma separate list of options like the following example:
 
-`--rejectUnauthorize=false, --ca=/path/to/ca.pem, --cert=/path/to/cert.pem, --key=/path/to/private.key, --passphase='my_private_key_password'`
+`--rejectUnauthorized=false,--ca=/path/to/ca.pem,--cert=/path/to/cert.pem,--key=/path/to/private.key,--passphase='my_private_key_password'`
 
 Boolean string values will be converted to proper booleans, and options which require paths to a file will be parsed and the file contents read into a buffer object prior to passing the values to MQTT.js.
