@@ -7,11 +7,11 @@ The [ring-mqtt addon repository](https://github.com/tsightler/ring-mqtt-ha-addon
 1) Navigate to the add-on store in the Home Assistant UI (**Supervisor** in the left menu, then **Add-on Store** on the top tab)
 2) Select the three vertical dots in the upper right-hand corner and select repositories
 3) In the **Manage add-on repositories** screen enter the URL for this projects Github page (https://github.com/tsightler/ring-mqtt-ha-addon) and click add
-4) After adding the repository scroll to the bottom of the list of addons or use seach to find the addon
+4) After adding the repository scroll to the bottom of the list of addons or use search to find the addon
 5) Select the addon and click the **Install**
 
 ### Set Configuration Options
-Prior to running the container for the first time you should edit the <host_path>/config.json file with the appropriate information.  See [Global Configuration Options](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#global-configuration-options) for details on the available settings.
+Prior to running the container for the first time you should review the configuration options by selecting the Configuration tab of the addon in the Home Assistant user interface.  See [Global Configuration Options](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#global-configuration-options) for details on the available settings.
 
 ### Authentication
 Two factor authentication (2FA) is mandatory with and requires authentication to acquire a refresh token via the built-in web UI.  The web UI will prompt for the Ring account information and 2FA code and use this to acquire the initial token and authenticate to the Ring API after which new tokens will be requested as needed and automatically saved in the state file for future restarts.  To access this Web UI simply click the **Open Web UI** button on the addons **Info** page and follow the steps to perform the initial authentication.
