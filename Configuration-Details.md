@@ -1,7 +1,7 @@
 ## Global Configuration Options
 | Config Option | Description | Default |
 | --- | --- | --- |
-| mqtt_url | URL for connecting to MQTT server.  Note that an special characters in passwords must use URL encoded format.  Example URL with TLS encryption and username/password authentication: mqtts://user:password@my-mqtt-host:8883 | mqtt://localhost:1883 |
+| mqtt_url | URL for connecting to MQTT server. Special characters in passwords must be entered using [percent encoding format](https://developer.mozilla.org/en-US/docs/Glossary/percent-encoding).  Example URL with TLS encryption and username/password authentication: mqtts://user:password@my-mqtt-host:8883 | mqtt://localhost:1883 |
 | mqtt_options | Comma separated list of options that will be passed to MQTT.js client library.  Mostly useful for self-signed certificates or client side certificate authentication. See [MQTT Advanced Options](https://github.com/tsightler/ring-mqtt/wiki/MQTT-Advanced-Options) for more details. | blank |
 | livestream_user | Specify a password for RTSP connections.  Highly recommended if the RTSP port for external media player access is enabled.  The livestream_password option must also be defined or this option is ignored. | blank |
 | livestream_pass | Specify a password for RTSP connections.  Highly recommended if the RTSP port for external media player access is enabled.  The livestream_user option must also be defined or this option is ignored. | blank |
