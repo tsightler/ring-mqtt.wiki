@@ -31,9 +31,9 @@ The live and event streams use RTSP for streaming and, as there is no automatic 
 Note that, in addition to the RTSP URL, Home Assistant also supports an HTTP(S) URL for retrieving a still image from the camera.  This image will be displayed in the UI rather than always trying to grab images from the stream.  While not absolutely required, this is ideal for Ring cameras since they are not intended for continuous viewing and starting a stream interrupts motion detection.  The best source of this still image is the snapshot camera and the still_image_url attribute on the info sensor provides the addons "best guess" as to the correct URL to acquire this image from the Home Assistant camera proxy for the snapshot camera.  If the Home Assistant URL is different from the guessed URL, replace the Home Assistant base URL with the value template on the end and make sure there is no slash after the hostname or port.
 
 **Example:**
-**Home Assistant UI:** https://myha.mydomain.local/
-**Guessed URL:** http://localhost:8123/{{ states.camera.front_porch_snapshot.attributes.entity_picture }}
-**Correct URL:** https://myha.mydomain.local{{ states.camera.front_porch_snapshot.attributes.entity_picture }}.
+**Home Assistant UI:** https://myha.mydomain.local/  
+**Guessed URL:** http://localhost:8123/{{ states.camera.front_porch_snapshot.attributes.entity_picture }}  
+**Correct URL:** https://myha.mydomain.local{{ states.camera.front_porch_snapshot.attributes.entity_picture }}.  
 
 If HTTPS is in use with self-signed certificates or where the URL does not match the hostname of the certificate, then you will need to uncheck the `Verify SSL certificate` option in the UI, however, this should not be required if you use the correct hostname with a "real" certificate (for example from Let's Encrypt).
 
@@ -124,14 +124,18 @@ The concept for streaming is quite simple and credit for the original idea must 
 
 Digging more into rtsp-simple-server, I found that it not only had the ability to run a script on demand, but also included a simple REST API so that it could be easily configured and controlled dynamically from the parent ring-mqtt node instance meaning that it would require no additional manual setup.  Below is the general workflow:
 
-1) During startup, ring-mqtt checks if camera support is enabled and, if so, spawns and monitors an rtsp-simple-server process.
-2) After device discovery, ring-mqtt leverages the rtsp-simple-server REST API to register the RTSP paths with a configured on-demand script handler that will execute the shell script and pass the proper MQTT topic information for each path using environment variables.
-3a) A stream is started by any media client connecting to the RTSP path for the camera (rtsp://hostname:8554/<camera_id>_live or hostname:8554/<camera_id>_event).
--- or --
-3b) The command to manually start a stream is received via MQTT.  In this case ring-mqtt internally starts a small FFmpeg process that connects as an RTSP client to trigger the on-demand stream.  This process does nothing but copy the audio stream to null, just enough to keep the stream alive while keeping CPU usage extremely low.  
-4a) If an existing stream is already active and publishing to the requested path, the client simply connects to the existing stream in progress
--- or --
-4b) If there is not an active publisher for that stream, rtsp-simple-server runs the shell script to start and monitor the progress of the stream via MQTT.  Since this is just a simple script sending a single MQTT command to an already running process, the startup process is fast and lightweight as ring-mqtt already has a connection to the Ring API and the communication channel with MQTT is local and takes only a few ms.  Usually, the live stream starts in ~2-3 second although buffering by the media client usually means the stream takes a few additional seconds to actually appear in the UI or media client.  
-5) The RTSP server continues to stream to the clients, once the stream times out on the Ring side, or the last client disconnects, rtsp-simple-server stops the on-demand script, which sends the MQTT command to stop the stream prior to exiting.
+**Step 1** - During startup, ring-mqtt checks if camera support is enabled and, if so, spawns and monitors an rtsp-simple-server process.  
+  
+**Step 2** - After device discovery, ring-mqtt leverages the rtsp-simple-server REST API to register the RTSP paths with a configured on-demand script handler that will execute the shell script and pass the proper MQTT topic information for each path using environment variables.  
+  
+**Step 3a** - A stream is started by any media client connecting to the RTSP path for the camera (rtsp://hostname:8554/<camera_id>_live or hostname:8554/<camera_id>_event).  
+**-- or --**  
+**Step 3b** - The command to manually start a stream is received via MQTT.  In this case ring-mqtt internally starts a small FFmpeg process that connects as an RTSP client to trigger the on-demand stream.  This process does nothing but copy the audio stream to null, just enough to keep the stream alive while keeping CPU usage extremely low.  
+  
+**Step 4a** - If an existing stream is already active and publishing to the requested path, the client simply connects to the existing stream in progress  
+**-- or --**  
+**Step 4b** - If there is not an active publisher for that stream, rtsp-simple-server runs the shell script to start and monitor the progress of the stream via MQTT.  Since this is just a simple script sending a single MQTT command to an already running process, the startup process is fast and lightweight as ring-mqtt already has a connection to the Ring API and the communication channel with MQTT is local and takes only a few ms.  Usually, the live stream starts in ~2-3 second although buffering by the media client usually means the stream takes a few additional seconds to actually appear in the UI or media client.  
+  
+**Step 5** - The RTSP server continues to stream to the clients, once the stream times out on the Ring side, or the last client disconnects, rtsp-simple-server stops the on-demand script, which sends the MQTT command to stop the stream prior to exiting.
 
 The overall process is fairly light on CPU and memory because the FFmpeg process that is receiving the stream is only copying the existing AVC video stream to the RTSP server with no modification/transcoding.  The only transcoding is of the audio stream because the primary stream is G.711 μ-law while the Home Assistant stream component is compatible with AAC so the FFmpeg process does create and stream a second AAC based audio channel for maximum compatibility (players can choose the stream with which they are compatible).
