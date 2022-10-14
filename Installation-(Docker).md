@@ -16,7 +16,7 @@ docker pull tsightler/ring-mqtt
 Two factor authentication (2FA) is mandatory for Ring API access thus the script only supports this authentication method.  Using 2FA requires acquiring a refresh token for your Ring account which can be done by running the included init-ring-mqtt.js CLI tool which will prompt for the required account information and 2FA code, acquire the token and, finally, save it to the ring-state.json file where it will be updated automatically going forward.  This tool will also create a default config.json file in the same location if one does not already exist.  Below is an example of running this command directly from the docker image, note that you must map the same persistent volume that will be used for running the primary container image:
 
 #### Acquire the Refresh Token
-Run the bundled get-ring-token.js utility directly via the Docker command line to acquire the token:
+Run the bundled init-ring-token.js utility directly via the Docker command line to acquire the token:
 ```bash
 docker run -it --rm --mount type=bind,source=<host_path>,target=/data --entrypoint /app/ring-mqtt/init-ring-mqtt.js tsightler/ring-mqtt
 ```
