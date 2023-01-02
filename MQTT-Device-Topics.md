@@ -29,9 +29,6 @@ ring/<location_id>/alarm/<device_id>/alarm/state     <-- Alarm arming state
                                                            Specific alarm type (fire/police) can be determined from panic switches (if enabled)
                                                            or from alarmState attribute in Info sensor
 ring/<location_id>/alarm/<device_id>/alarm/command   <-- Set alarm mode (disarm/arm_home/arm_away)
-ring/<location_id>/alarm/<device_id>/bypass/state    <-- Get arming bypass mode
-ring/<location_id>/alarm/<device_id>/bypass/command  <-- Set arming bypass mode (When 'ON' arming will
-                                                         automatically bypass any faulted contact sensors)
 ring/<location_id>/alarm/<device_id>/siren/state     <-- Get Siren ON/OFF
 ring/<location_id>/alarm/<device_id>/siren/command   <-- Set Siren ON/OFF
 ring/<location_id>/alarm/<device_id>/police/state    <-- Get Police Panic ON/OFF
@@ -58,26 +55,35 @@ ring/<location_id>/alarm/<device_id>/info/state      <-- Device info sensor
 
 ### Motion Sensor
 ```
-ring/<location_id>/alarm/<device_id>/motion/state     <-- ON = Motion Detected
-ring/<location_id>/alarm/<device_id>/info/state       <-- Device info sensor
+ring/<location_id>/alarm/<device_id>/motion/state        <-- ON = Motion Detected
+ring/<location_id>/alarm/<device_id>/info/state          <-- Device info sensor
+ring/<location_id>/alarm/<device_id>/bypass_mode/state   <-- Current sensor bypass mode setting
+ring/<location_id>/alarm/<device_id>/bypass_mode/command <-- Set sensor bypass mode ('Never', 'Faulted', 'Always')
+
 ```
 
 ### Contact Sensor
 ```
-ring/<location_id>/alarm/<device_id>/contact/state    <-- ON = Contact Open
-ring/<location_id>/alarm/<device_id>/info/state       <-- Device info sensor
+ring/<location_id>/alarm/<device_id>/contact/state       <-- ON = Contact Open
+ring/<location_id>/alarm/<device_id>/info/state          <-- Device info sensor
+ring/<location_id>/alarm/<device_id>/bypass_mode/state   <-- Current sensor bypass mode setting
+ring/<location_id>/alarm/<device_id>/bypass_mode/command <-- Set sensor bypass mode ('Never', 'Faulted', 'Always')
 ```
 
 ### Retrofit Zone
 ```
-ring/<location_id>/alarm/<device_id>/zone/state      <-- ON = Zone Tripped
-ring/<location_id>/alarm/<device_id>/info/state      <-- Device info sensor
+ring/<location_id>/alarm/<device_id>/zone/state          <-- ON = Zone Tripped
+ring/<location_id>/alarm/<device_id>/info/state          <-- Device info sensor
+ring/<location_id>/alarm/<device_id>/bypass_mode/state   <-- Current sensor bypass mode setting
+ring/<location_id>/alarm/<device_id>/bypass_mode/command <-- Set sensor bypass mode ('Never', 'Faulted', 'Always')
 ```
 
 ### Tilt Sensor
 ```
-ring/<location_id>/alarm/<device_id>/zone/state      <-- ON = Tilt Detected
-ring/<location_id>/alarm/<device_id>/info/state      <-- Device info sensor
+ring/<location_id>/alarm/<device_id>/zone/state          <-- ON = Tilt Detected
+ring/<location_id>/alarm/<device_id>/info/state          <-- Device info sensor
+ring/<location_id>/alarm/<device_id>/bypass_mode/state   <-- Current sensor bypass mode setting
+ring/<location_id>/alarm/<device_id>/bypass_mode/command <-- Set sensor bypass mode ('Never', 'Faulted', 'Always')
 ```
 
 ### Temperature Sensor
