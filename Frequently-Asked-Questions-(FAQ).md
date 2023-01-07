@@ -1,5 +1,5 @@
 ## General Q&A
-**Q) Why is this a Home Assistant addon and not part of the official Home Assistant intregration**
+**Q) Why is this a Home Assistant addon and not part of the official Home Assistant intregration**  
 **A)** This project is not Home Assistant specific.  When I started this project I was not even really using Home Assistant myself and many users of ring-mqtt leverage other tools, like Node Red or OpenHAB, rather than Home Assistant.  Someone else initially packaged ring-mqtt as a Home Assistant addon but then didn't really maintain it, and I eventually decided it was easier to maintain a semi-official ring-mqtt addon for Home Assistant vs having people using a 3rd party addon yet constantly opening issues about that addon here.  While I have made efforts to make ring-mqtt integrate as easily as possible with Home Assistant, this project will never be an official part of Home Assistant, nor is that a goal, it's not even written in the same language as Home Assistant.
 
 ## Cameras/Doorbells
