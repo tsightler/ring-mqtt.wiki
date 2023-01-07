@@ -1,11 +1,11 @@
 ![ring-mqtt-logo](https://raw.githubusercontent.com/tsightler/ring-mqtt/dev/images/ring-mqtt-logo.png)
 
 ## Overview
-The ring-mqtt project acts as a bridge to allow Ring alarm, camera, and smart lighting devices to be monitored and controlled via simple MQTT messages thus enabling integration with any automation tool that can leverage the open standards based MQTT protocol.  Recent versions also support video streaming by providing an RTSP gateway service that allows any media client supporting the RTSP protocol to connect to a Ring camera live stream or to play back recorded events (Ring Protect subscription required for event recording playback).  Please review the full list of [supported devices and features](#supported-devices-and-features) for more information on current capabilities.
+The ring-mqtt project acts as a bridge to allow Ring alarm, camera, and smart lighting devices to be monitored and controlled via simple MQTT messages thus enabling integration with automation tools that can leverage the open standards based MQTT protocol.  Video streaming is also supported by providing an RTSP gateway service that allows any media client supporting the RTSP protocol to connect to a Ring camera live stream or to play back recorded events (Ring Protect subscription required for event recording playback).  Please review the full list of [supported devices and features](#supported-devices-and-features) for more information on current capabilities.
 
-The code is written primarily in JavaScript and leverages the excellent [ring-client-api](https://github.com/dgreif/ring) which communicates with Ring devices via the same API used by the official Ring apps.  For video streaming ring-client-api establishes at WebRTC session and makes the stream available locally via [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server) and will automatically start and stop the stream on-demand when any RTSP client is connected.
+The code is written primarily in JavaScript and leverages the excellent [ring-client-api](https://github.com/dgreif/ring) which communicates with Ring devices via the same API used by the official Ring apps.  For video streaming ring-client-api establishes at WebRTC session and makes the stream available locally via [go2rtc](https://github.com/AlexxIT/go2rtc) and will automatically start and stop the stream on-demand when any RTSP client is connected.
 
-Home Assistant style MQTT discovery is supported which allows for easy integration with minimal configuration (requires the Home Assistant Mosquitto/MQTT integration to be enabled).  For those using Home Assistant OS, or other supervised Home Assistant installations, the sister [Home Assistant Addon](https://github.com/tsightler/ring-mqtt-ha-addon) project allows easy installation of the official ring-mqtt Docker image via the native add-on store capabilities (not HACS).
+Home Assistant style MQTT device discovery is supported which allows for easy integration with minimal configuration (requires the Home Assistant Mosquitto/MQTT integration to be enabled and working properly).  For those using Home Assistant OS, or other supervised Home Assistant installations, the sister [Home Assistant Addon](https://github.com/tsightler/ring-mqtt-ha-addon) project allows easy installation of the official ring-mqtt Docker image via the native add-on store capabilities (not HACS).
 
 ## Installation
 For users of Home Assistant OS or Home Assistant Supervised, it's recommended to use the Home Assistant Addon installation method.  For all other users, the Docker installation method is highly recommended.  While it is possible to install this code locally on any Linux system, this requires manually satisfying pre-requisites, configuring systemd unit files, registering the service, etc.  While the manual installation method covers these steps at a high level, this method is no longer regularly tested so leveraging this method will mostly leave users to solve problems with versions and dependencies on their own. 
@@ -31,7 +31,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
     - Alarm Control Panel
       - Arm/Disarm actions
       - Arm/Disarm commands are monitored for success and retried automatically
-      - Automatic and manual [sensor bypass](#sensor-bypass) when arming
+      - Automatic and manual [sensor bypass](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#sensor-bypass) when arming
       - Alarm states:
         - Disarmed
         - Armed Home
@@ -41,11 +41,11 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
         - Triggered
       - Disarm code support for Home Assistant (optional)
     - Base Station
-      - [Volume Control](#volume-control) (only when using Ring primary account)
+      - [Volume Control](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#volume-control) (only when using Ring primary account)
       - Panic Switches (same as panic sliders in Ring app, Ring Protect Plan is required)
       - Siren Switch
     - Keypad
-      - [Volume Control](#volume-control)
+      - [Volume Control](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#volume-control)
       - Battery level
       - AC/Charging state
     - Ring Contact and Motion Sensors
@@ -73,7 +73,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
     - Doorbell (Ding) Events
     - Lights (for capable devices)
     - Siren (for capable device)
-    - [Snapshots](#snapshot-options) (images refresh on motion events or scheduled refresh interval).
+    - [Snapshots](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#snapshot-options) (images refresh on motion events or scheduled refresh interval).
     - Live video streams via RTSP (streams start on-demand or can also be started via MQTT, for example to record based on events from other devices)
     - Recorded event streams via RTSP (playback of last 5 motion/ding recorded events selected via MQTT)
     - Battery Level (detailed battery data such as charging status and aux battery state in attributes)
@@ -102,7 +102,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
   - Location Modes
     - For locations without a Ring Alarm, can add a security panel style device for controlling camera settings via Ring Location Modes feature
     - Displays as an Alarm Panel in Home Assistant for setting modes and displaying mode state
-    - Must be explicitly enabled using "enable_modes" config or ENABLEMODES environment variable
+    - Must be explicitly enabled using **enable_modes** config option
 - Full Home Assistant MQTT discovery and device registry support - devices appear automatically
 - Consistent topic creation based on location/device ID - easy to use with MQTT tools like Node-RED or other home automation platforms with MQTT support
 - Support for multiple locations
