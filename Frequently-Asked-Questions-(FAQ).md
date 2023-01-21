@@ -2,6 +2,16 @@
 **Q) Why is this a Home Assistant addon and not part of the official Home Assistant intregration**  
 **A)** This project is not Home Assistant specific.  When I started this project I was not even really using Home Assistant myself and many users of ring-mqtt leverage other tools, like Node Red or OpenHAB, rather than Home Assistant.  Someone else initially packaged ring-mqtt as a Home Assistant addon but then didn't really maintain it, and I eventually decided it was easier to maintain a semi-official ring-mqtt addon for Home Assistant vs having people using a 3rd party addon yet constantly opening issues about that addon here.  While I have made efforts to make ring-mqtt integrate as easily as possible with Home Assistant, this project will never be an official part of Home Assistant, nor is that a goal, it's not even written in the same language as Home Assistant.
 
+**Q) I want to be able to \<insert random request not possible in the Ring app>**  
+**A)** The goal of this project is to facilitate integration of devices in Ring's proprietary ecosystem with external systems via industry standard protocols, but it cannot fundamentally change how Ring devices work.  This project uses the same API which is leveraged by Ring's own apps so, if you can't do it with the Ring app, it is likely not possible do it with ring-mqtt.  
+
+**Q) I want to be able to be able to control my devices locally rather than via the cloud**  
+**A)** Then I suggest you sell your Ring devices and buy something else.  Ring devices are, quite simply, designed to be cloud powered devices, but there are plenty of devices from other manufacturers if you prefer local control.  It is possible to use Ring Alarm sensors, which are just Z-wave sensors, directly with other Z-wave controllers/sticks, but not with Ring alarm.  The Ring Alarm Pro does provide some local recording, which is supported by ring-mqtt, but it is still largely a cloud powered device.
+
+## Alarm
+**Q) I want to able to trigger the alarm into pending or active state**  
+**A)** This isn't possible via ring-mqtt just like it isn't possible with the Ring app.  The ring-mqtt project uses the same API used by the Ring apps, if you can't perform a function in the app then it's unlikely to be possible via the API.  When Ring Alarm is armed it triggers pending/alarm state based on the connected sensors, not based on some call to the API.  The only exception to this is the panic sliders which are available in the Ring app, these can be optionally exposed via the enable_panic config option but be aware that toggling these are considered a panic and will trigger immediate alarm and police/fire response and thus should be used with extreme care.  As far as I know these switches require a monitoring subscription to function. 
+
 ## Cameras/Doorbells
 ### Event (Motion/Ding) Notifications
 **Q) Why am I not receiving notifications that worked previously**  
