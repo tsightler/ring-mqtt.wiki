@@ -10,7 +10,7 @@
 
 ## Alarm
 **Q) I want to able to trigger the alarm into pending or active state**  
-**A)** This isn't possible via ring-mqtt just like it isn't possible with the Ring app.  The ring-mqtt project uses the same API used by the Ring apps, if you can't perform a function in the app then it's unlikely to be possible via the API.  When Ring Alarm is armed it triggers pending/alarm state based on the connected sensors, not based on some call to the API.  The only exception to this is the panic sliders which are available in the Ring app, these can be optionally exposed via the enable_panic config option but be aware that toggling these are considered a panic and will trigger immediate alarm and police/fire response and thus should be used with extreme care.  As far as I know these switches require a monitoring subscription to function. 
+**A)** This isn't possible via ring-mqtt just like it isn't possible with the Ring app.  The ring-mqtt project uses the same API used by the Ring apps, if you can't perform a function in the app then it's unlikely to be possible via the API.  When Ring Alarm is armed it triggers pending/alarm state based on the connected sensors, not based on some call to the API.  The only exception to this is the panic sliders which are available in the Ring app, these can be optionally exposed via the ring-mqtt `enable_panic` config option but be aware that toggling these are considered a panic and will trigger immediate alarm and police/fire response and thus should be used with extreme care.  As far as I know these switches require a monitoring subscription to function. 
 
 ## Cameras/Doorbells
 ### Event (Motion/Ding) Notifications
