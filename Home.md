@@ -94,6 +94,11 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Wired Network Name
       - Firmware Status
       - Last Update Status
+  - Ring Intercom
+    - Ding state - Simple binary sensor, stays "on" for 15 seconds after ding
+    - Lock state - Allows to send unlock and also triggers on unlock from Ring app.  Stays unlocked for 5 seconds and reverts to locked state
+    - Battery status
+    - Wifi status
   - Smart Lighting
     - Lighting and motion sensor devices
     - Light groups (requires using Ring primary account)
