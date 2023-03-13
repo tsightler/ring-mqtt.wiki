@@ -68,7 +68,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Serial Number
       - Firmware status
       - Device volume
-  - Ring Camera Devices
+  - Ring Camera Devices (must set "enable_cameras" config option to "true")
     - Motion Events
     - Doorbell (Ding) Events
     - Lights (for capable devices)
@@ -83,7 +83,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Wired Network Name
       - Firmware Status
       - Last Update Status
-  - Ring Chimes (requires using Ring primary account)
+  - Ring Chimes (requires using Ring primary account, must set "enable_cameras" config option to "true")
     - Volume Control
     - Play ding/motion sounds
     - Enter/Exit Snooze Mode
@@ -94,7 +94,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Wired Network Name
       - Firmware Status
       - Last Update Status
-  - Ring Intercom
+  - Ring Intercom (must set "enable_cameras" config option to "true")
     - Ding state
     - Lock state
     - Unlock door
