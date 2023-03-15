@@ -48,6 +48,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - [Volume Control](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#volume-control)
       - Battery level
       - AC/Charging state
+      - Proximity sensor as motion sensor (requires keypad LED Settings of "Keep Mode Button Lit" or "Motion Turns on Lights")
     - Ring Contact and Motion Sensors
     - Ring Flood/Freeze Sensor
     - Ring Smoke/CO Listener
