@@ -6,7 +6,7 @@ The goal of this document is to provide enough information to allow configuratio
 The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming CCTV cameras.  Ring cameras are designed to work with Ring cloud servers for on-demand streaming based on detected events (motion/ding) or short term (10 minute) interactive viewing/recording.  Even when using ring-mqtt, all streaming still goes through Ring cloud servers and is not local.  Attempting to leverage this project for continuous streaming is not a supported use case and attempts to do so will almost certainly end in disappointment, this includes use with NVR tools like Frigate, Zoneminder or others and there are significant functional side effects to doing so, most notably loss of motion/ding events while streaming (Ring cameras only send alerts when they are not actively streaming/recording).
 
 ### Overview
-Ring video streaming support is implemented by running a local RTSP server provided by the excellent [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server) project.  Each discovered camera creates two RTSP paths that allow viewing the live camera stream and also to play back recorded streams saved on Ring servers.  These streams use the following format:
+Ring video streaming support is implemented by running a local RTSP server provided by the excellent [go2rtc](https://github.com/AlexxIT/go2rtc) project.  Each discovered camera creates two RTSP paths that allow viewing the live camera stream and also to play back recorded streams saved on Ring servers.  These streams use the following format:
 
 Live Stream:  rtsp://<ip_or_hostname>/<camera_id>_live  
 Event Stream: rtsp://<ip_or_hostname>/<camera_id>_event
