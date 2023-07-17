@@ -1,4 +1,6 @@
-Below sections describe device specific features and provides a topic overview for each supported device.
+**Note:  This page is a work-in-progress and is not yet complete**
+
+This page provides device specific configuration details and an overview of the MQTT topics used.  Note that, when used with Home Assistant, it's generally not required to use the MQTT topics directly as the devices will appear in Home Assistant and can be automated there, however, topics are included for those using other tools such as NodeRED.
 
 - Supports the following devices and features:
   - Alarm Devices
