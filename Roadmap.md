@@ -1,0 +1,20 @@
+Note that these are just estimates and actual progress will be based on time available to work on this project:
+
+## Short-term (next 0-2 months)
+### v5.6.0
+* Fix MQTT discovery messages so they don't create warnings with new versions of Home Assistant
+* Add support for on-demand snapshots for cameras
+* For doorbells support snapshot on ding in addition to motion
+
+## Mid-term (3-6 months)
+### v5.7.0
+* Implement proper device online/offline for all devices (make it possible to tell an offline device vs offline socket/API vs non-running ring-mqtt)
+* Include locations "device" to monitor status of locations (websocket, camera polling, power, etc) 
+* Include ring-mqtt "device" to monitor ring-mqtt process itself
+
+### v5.8.0
+* Implement support for CarCam (assumes no showstopper issues, prototype mostly working now but needs support in ring-client-api)
+
+## Long-term (6-12 months)
+### v6.0.0
+* Implement snapshot stream camera for integration with NVR services
