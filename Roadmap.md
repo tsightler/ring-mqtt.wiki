@@ -20,5 +20,5 @@ Ongoing bug fix and maintenance updates
 
 ## Long-term (6-12 months)
 ### v6.0.0
-* Snapshot based MJPEG stream for improved integration with NVR services
+* Snapshot based MJPEG stream to enable integration with NVR services (based on success of experimentation)
 * New error recovery model from catastrophic issues/Ring outages
