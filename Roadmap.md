@@ -1,11 +1,14 @@
 Note that these are just estimates and actual progress will be based on time available to work on this project:
 
-## Short-term (next 0-2 months)
+## Short-term (next 0-3 months)
 ### v5.6.0
 * Fix MQTT discovery messages so they don't create warnings with new versions of Home Assistant
 * Add support for on-demand snapshots for cameras
 * For doorbells allow snapshot on ding in addition to motion
 * Enable/disable chirps for keypad
+
+### v5.6.x
+Ongoing bug fix and maintenance updates
 
 ## Mid-term (3-6 months)
 ### v5.7.0
