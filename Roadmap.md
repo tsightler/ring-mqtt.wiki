@@ -1,7 +1,7 @@
 Note that these are just estimates and actual progress will be based on time available to work on this project:
 
 ## Short-term (0-3 months)
-### v5.6.0
+### v5.6.0 (released)
 * Fix MQTT discovery messages so they don't create warnings with new versions of Home Assistant
 * Add support for on-demand snapshots for cameras
 * For doorbells allow snapshot on ding in addition to motion
