@@ -216,6 +216,10 @@ ring/<location_id>/camera/<device_id>/ding/attributes           <-- Last ding ti
 ring/<location_id>/camera/<device_id>/motion/state              <-- ON = Motion Detected
 ring/<location_id>/camera/<device_id>/motion/attributes         <-- Last motion time, 
                                                                     person/motion detection enabled
+ring/<location_id>/camera/<device_id>/motion_detection/state    <-- Get motion detection ON/OFF
+ring/<location_id>/camera/<device_id>/motion_detection/command  <-- Set motion detection ON/OFF
+ring/<location_id>/camera/<device_id>/motion_warning/state      <-- Get motion warning ON/OFF
+ring/<location_id>/camera/<device_id>/motion_warning/command    <-- Set motion warning ON/OFF
 ring/<location_id>/camera/<device_id>/light/state               <-- Get Light ON/OFF
 ring/<location_id>/camera/<device_id>/light/command             <-- Set Light ON/OFF
 ring/<location_id>/camera/<device_id>/siren/state               <-- Get Siren ON/OFF
