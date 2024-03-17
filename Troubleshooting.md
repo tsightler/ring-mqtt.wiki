@@ -1,12 +1,12 @@
 While ring-mqtt is fairly reliable, we don't know everything about the Ring API as everything here is reverse engineered so there can still be corner cases where recovery from specific events doesn't work as expected.  If ring-mqtt was previously running fine and you suddenly lose all entities the following troubleshooting steps resolve will resolve the issue ~99.999% of the time:
 
-1) **Restart the addon**
+1) **Restart the addon**\
 This is all that is required about 99% of the time, maybe sometimes you need to stop the addon for an hour or so before restarting, if, for example, there was a token issue that caused your IP to be temporarily blocked.  Restarting the addon seems obvious and I'm not sure why people don't just do this by defaults but the biggest reason seems to be that, when using the UI to restart HA, users do not realize that, by default, this does not restart addons, unless you expand the advanced options and choose to reboot the entire system.  Without this step it only restarts the container running the HA core code, not the containers running the addons.  Each addon has it's own restart button and can be restarted individually, or you can choose to reboot the host system entirely.
 
-2) **Stop addon/Remove authorized device(s) from Ring Control Center/Start addon/Re-authenticate**
+2) **Stop addon/Remove authorized device(s) from Ring Control Center/Start addon/Re-authenticate**\
 This works for approximately .999% of the remaining cases and is basically the same steps Ring recommends if the Ring app can't connect or view devices, etc.
 
-3) **Remove and re-install addon**
+3) **Remove and re-install addon**\
 This is needed maybe .001% of the time, usually only if the container won't start for some reason or exits immediately.  This is brute force, it will work, because the new install gets a new hardware ID generated, which will create a new device registration with Ring, but you could have just removed the old device from Ring Control Center to get the same effect.  The biggest down side of this approach is that you lose any device specific settings like snapshot frequency, bypass settings, etc.  If you just use 100% default settings for all devices, or you only have a few devices, well, no big deal I guess, but you do also leave old, unused devices registered in Ring, which can negatively impact notifications if you get too many of them.
 
 If you follow these steps, you will generally always be able to recover from any issues with notifications or whatever.  Good luck!
