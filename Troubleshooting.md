@@ -3,7 +3,7 @@ While ring-mqtt is fairly reliable, we don't know everything about the Ring API 
 1) **Restart the addon**\
 This is all that is required ~90% of the time.  Restarting the addon seems obvious and I'm not sure why people don't just do this as a matter of course but I think the biggest reason is that, when using the UI to restart HA, this does not actually restart the addons unless the the advanced options are expanded and "Reboot System" is chosen.  Without this step, only the container running the HA core code is actually restarted while the addon containers just stay running.  Each addon has it's own restart button and can be restarted individually, or you can choose to reboot the host system entirely.  If an initial restart does not fix the problem, you may want to stop the addon for an hour or so before starting it back as there have been some cases where a token issue caused Ring to block the IP temporarily.  This is rare, but simply waiting an hour or so will usually be enough for the temporary IP block to be removed.
 
-2) **Make sure all hub devices are online***\
+2) **Make sure all hub devices are online**\
 This is the second most common issue reported.  During startup, ring-mqtt attempts to discover all devices the account has access to, including any devices on shared accounts.  Any offline hubs (alarms, smart lighting, etc) will cause this discovery process to hang and waiting for the devices to come online before continuing.  I try to make this very clear in the logs, but it seems many people do not read the logs.
 
 3) **Stop addon/Remove authorized device(s) from Ring Control Center/Start addon/Re-authenticate**\
