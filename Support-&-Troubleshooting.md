@@ -1,3 +1,7 @@
+## Support
+
+
+## Troubleshooting
 While ring-mqtt is fairly reliable, we don't know everything about the Ring API and everything that has been implemented has been reverse engineered based on observation.  One of the most difficult issues to deal with is recovery from various unexpected events, since we have no way of testing those events ourselves, thus various outage conditions and can lead to cases where ring-client-api does not automatically recover.  If ring-mqtt was previously running fine and you suddenly lose all entities the following troubleshooting steps will resolve the issue ~99.999% of the time:
 
 1) **Restart the addon**\
