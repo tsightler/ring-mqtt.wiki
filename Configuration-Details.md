@@ -11,6 +11,10 @@
 | enable_panic | Enable panic buttons on Alarm Control Panel device | false |
 | location_ids | Array of location Ids in format: ["loc-id", "loc-id2"], see [Limiting Locations](#limiting-locations) for details | blank |
 
+### The following options are only available for manual or Docker installs, but not with the Home Assistant addon.
+| hass_topic | The topic to monitor for Home Assistant restarts (MQTT birth/last will messages) | homeassistant/status |
+| ring_topic | The top level topic for all device state and command topics | ring |
+
 ### Limiting Locations
 By default, ring-mqtt will discover and monitor enabled devices across all locations to which the specified account has access, even shared locations.  During startup all locations must be initially online or the script will wait forever until those locations are reachable.  To limit monitored locations it's possible to create a separate account and assign only the desired resources to it, or to pass the specific location IDs using the appropriate config option.  To get the location id from the Ring website simply login to [Ring.com](https://ring.com/users/sign_in) and look at the address bar in the browser. It will look similar to `https://account.ring.com/account/dashboard?l=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with the last path element being the location id (the id is after "?l=").  Locations IDs are also logged during addon startup as part of the initial device discovery.
 
