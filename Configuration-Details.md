@@ -9,8 +9,6 @@
 | enable_cameras | Enables support for cameraa/chimes, set to false to discover only alarm and smart lighting devices.  Access to Chimes cannot be granted to shared users so Chime support requires use of the primary Ring account. | true |
 | enable_modes | Enable support for Location Modes for sites without a Ring Alarm Panel | false |
 | enable_panic | Enable panic buttons on Alarm Control Panel device | false |
-| hass_topic | The topic to monitor for Home Assistant restarts (MQTT birth/last will messages) | homeassistant/status |
-| ring_topic | The top level topic for all device state and command topics | ring |
 | location_ids | Array of location Ids in format: ["loc-id", "loc-id2"], see [Limiting Locations](#limiting-locations) for details | blank |
 
 ### Limiting Locations
