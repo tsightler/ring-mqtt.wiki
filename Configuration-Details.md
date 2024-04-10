@@ -11,7 +11,9 @@
 | enable_panic | Enable panic buttons on Alarm Control Panel device | false |
 | location_ids | Array of location Ids in format: ["loc-id", "loc-id2"], see [Limiting Locations](#limiting-locations) for details | blank |
 
-### The following options are only available for manual or Docker installs, but not with the Home Assistant addon.
+**The following options are only available for manual or Docker installs, but not with the Home Assistant addon:**
+| Config Option | Description | Default |
+| --- | --- | --- |
 | hass_topic | The topic to monitor for Home Assistant restarts (MQTT birth/last will messages) | homeassistant/status |
 | ring_topic | The top level topic for all device state and command topics | ring |
 
