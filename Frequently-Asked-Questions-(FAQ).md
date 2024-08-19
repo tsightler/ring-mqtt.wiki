@@ -16,8 +16,8 @@ When running as an addon it is highly recommended that your HA system have at le
 
 **Q) I really appreciate your work, I'd like to buy you a beer/coffee, why don't you have a link?**  
 **A)** I started this project because I wanted to learn some Javascript and because I really wanted to re-use my Ring Alarm sensors for automation tasks and also to fill some gaps with Ring Alarm, like the inability to set automatic arming/disarming schedules (I'm not even sure if they have this now, while my old alarm had it for 10+ years).  This project was never intended to grow to the audience it has and I feel that taking contributions would get dangerously close to making it feel like work instead of the hobby that it is now.  Not only that, but I just don't really need any contributions, even if the overall gesture is appreciated.  Because of this I don't take contributions myself, however, if you feel like contributing, I suggest the following:
-- Contribute instead to some worthy cause.  There are many people in need in the word today, whether due to war or natural disaster, or just circumstance.  Find one of those and contribute in the name of this project.
-- Contribute instead to an upstream project like [ring-client-api](https://github.com/dgreif/ring/tree/main/packages/ring-client-api).  This project would't be able to exist without the work done there.
+- Contribute to some worthy cause in the name of this project.  There are many people in need in the word today, whether due to war or natural disaster, or just circumstance.
+- Contribute to an upstream project like [ring-client-api](https://github.com/dgreif/ring/tree/main/packages/ring-client-api).  This project would't be able to exist without the work done there.
 - If you want to contribute to a cause that has a special meaning for me, the [National Multiple Sclerosis Society](https://secure.nationalmssociety.org/site/Donation2?df_id=63293&63293.donation=form1&mfc_pref=T) is a good one.
 
 ## Alarm
