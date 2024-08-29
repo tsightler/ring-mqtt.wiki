@@ -1,8 +1,9 @@
 ## Manual Install
-Manual installation is possible, however, I do not regularly test this method and only update the docs here infrequently so the steps might be outdated. 
- You will mostly be on your own to solve any installation problems if you choose to use this method.  While manually installing ring-mqtt is not particularly complex, it does require basic Linux admin knowledge such as working with systemd unit files, installation of binary applications both using the system package manager and manually, as well as a working understanding of file/folder permissions, etc.
+Manual installation is possible, however, with the size this project has grown to, and the sheer number of variables for all of the different systems, it is impossible for me to help every person with their various installation issues so, manual installation is considered unsupported.  I try to occasionally update these instructions, but I don't really test this method at all, and, if there are problems, you are going to have to solve them yourself.  The project Dockerfile can be used as an additional reference, since it effectively is a scripted installation of ring-mqtt.
 
-Unfortunately, with the size this project has grown to, there are simply too many variables for me to help every person with their manual installation issues so, if there are problems, you'll likely need to figure them out yourself.  If you are not up for this, the fully tested and supported Docker image is highly preferred as it automatically satisfies all pre-requisites within the image and is quite easy to get running on any modern system.  If you decide to perform a manual installation, you will need to manually check for and update to any newly required pre-requisites when upgrading to new versions of ring-mqtt.
+While manually installation is not particularly complex, it does require basic Linux admin knowledge such as working with systemd unit files, installation of binary applications both using the system package manager and manually, as well as a working understanding of file/folder permissions, etc.  If this doesn't sound like you, then I highly recommend using the fully tested and supported Docker image instead as it should be quite easy to get running on any modern system.
+
+If you decide to perform a manual installation, you will need to manually check for and update to any newly required pre-requisites when upgrading to new versions of ring-mqtt.
 
 ### Installation
 #### Pre-requisites
