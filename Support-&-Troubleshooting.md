@@ -8,15 +8,22 @@ To take advantage of this existing knowledge please search for your issue using 
 ## Troubleshooting
 While ring-mqtt is fairly reliable, it's still a reverse engineered solution.  One of the most difficult issues to deal with is recovery from various unexpected events, since we have no way of testing those events ourselves, thus various outage conditions and can lead to cases where ring-client-api does not automatically recover.  Below are some common issues and simple steps that can be used to resolve them.
 
-### No motion/ding state updates for cameras/intercoms
-While Ring alarm devices provide near real-time state updates via websocket, Ring cameras and intercoms do not offer such an API.  There are only two ways to get events from these devices, either by polling the Ring API every few seconds, or by registering to receive push notifications (the same ones you get on your phone when using the Ring app).  Push notifications are used by ring-mqtt as they are the fastest method and include useful metadata such as the UUID of the snapshot taken when the motion/ding was triggered, allowing ring-mqtt to provide the same snapshot available in the Ring app.  For various reasons, it's possible that delivery of push notifications will stop working and thus motion/ding states for these devices will no longer be updated.  If this happens, please use the following steps to force a re-registration with the push notification service:
+### No motion/ding state updates for cameras (including doorbells) and intercoms
+Ring cameras, doorbells, and intercoms do not offer a real-time communications channel like Ring Alarm.  Getting events from these devices requires either polling the Ring API every few seconds, which is slow and subject to throttling, or registering to receive push notifications (the same ones you get on your phone when using the Ring app).  Push notifications are used by ring-mqtt as they are the fastest method to get state updates from these devices and the notification messages include useful metadata such as the UUID of the snapshot taken when the motion/ding was triggered, allowing ring-mqtt to provide the same snapshot available in the Ring app.  If you have issues with not receiving motion/ding state updates in ring-mqtt, please following the following troubleshooting steps:
 
-1.  Open the ring-mqtt web UI and note the device name
-2.  Stop the ring-mqtt addon/container
-3.  Navigate to the Ring Control Center using the Ring App or Ring Web console (Located in Account settings)
-4.  Locate the device with the matching device name from step 1 in Authorized Client Devices and delete it
-5.  It's also a good idea to clean up any old, unused devices here as well as this can sometimes cause issues
-6.  Restart the addon and use the addon web UI to re-authenticate to the Ring API
+1. **Motion/Ding state for some cameras/doorbells/intercoms, but not others** -- There is only a single push receiver instance from ring-mqtt, if you are receiving motion/ding notifications for some devices, but not others, it is generally due to device specific settings vs an overall issue with receiving push notifications.  Ring features which suppress notifications at the individual device level, such as Smart Alerts, will also suppress notifications for ring-mqtt.  If you want proper state for these devices, ding/motion alerts must be fully enabled for all device events.
+
+2. **Just installed, no motion/ding states for any cameras/doorbells/intercoms** -- To receive push notifications, ring-mqtt must be able to establish and maintain a connection to mtalk.google.com on TCP port 5228.  In some cases, various firewall rules, DNS adblock tools, or IPS/IDS have been known to block or interrupt these connections.  If there are no events for these devices after install, you should carefully check that these devices are not blocked.
+
+3. **Motion/Ding state was working, but now is not** -- First step is to restart ring-mqtt (not HA, but the ring-mqtt addon/container specifically, retarting HA does not restart addons or containers).  The push receiver code should attempt to reconnect in all cases, but there can be cases where it gets stuck and is unable to automatically reconnect.  Restarting is the best way to fix this.
+
+4. **Motion/Ding state was working, but now is not, and restarting didn't fix it** -- There are a few cases where push notifications will stop working and none of the above steps will fix it.  Ring uses a push token to send push messages, this token is generated as part of the initial push registration and is sent to Ring servers and associated with the device.  Once done, it's not possible to change it on the Ring side (I guess for security reasons, but not really sure, it was previously possible but stopped working a few years ago).  If you system was getting state updates for all devices, and now does not receive any updates, please use the following steps to force a re-registration with the push notification service:
+* Open the ring-mqtt web UI and note the device name
+* Stop the ring-mqtt addon/container
+* Navigate to the Ring Control Center using the Ring App or Ring Web console (Located in Account settings)
+* Locate the device with the matching device name from step 1 in Authorized Client Devices and delete it
+* It's also a good idea to clean up any old, unused devices here as well as this can sometimes cause issues
+* Restart the addon and use the addon web UI to re-authenticate to the Ring API
 
 ### All devices suddenly offline
 If ring-mqtt was previously running fine and you suddenly lose all entities, follow these steps:
