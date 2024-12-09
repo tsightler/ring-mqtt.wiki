@@ -25,7 +25,7 @@ Ring cameras, doorbells, and intercoms do not offer a real-time communications c
     5. It's also a good idea to clean up any old, unused devices here as well as this can sometimes cause issues
     6. Restart the addon and use the addon web UI to re-authenticate to the Ring API
 
-* **None of the above steps worked** -- I would suggest you carefully review these steps again.  If the steps above do not solve you issue, it's unlikely that opening an issue will help as these are the only steps possible.  If push messages are arriving, ring-mqtt will process them, if messages aren't arriving, there's not much I as a developer can do other than offer suggestions on how to troubleshoot it, I don't have suggestions beyond those above.  If you believe your case is unique and somehow not covered by the suggestions above, you'll need to have the skills to provide information to prove it, otherwise, opening an issue is mostly a waste of both of our times.
+* **None of the above steps worked** -- I would suggest you carefully review these steps again.  If the steps above do not solve you issue, it's unlikely that opening an issue will help as these are the only steps possible, unless you have development skills to prove that there is another issue.  If push messages are arriving, ring-mqtt will process them, if messages aren't arriving, there's not much I as a developer can do other than offer suggestions on how to troubleshoot why they are not arriving, I don't have suggestions beyond those above.
 
 ### All devices suddenly offline
 If ring-mqtt was previously running fine and you suddenly lose all entities, follow these steps:
