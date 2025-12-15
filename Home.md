@@ -108,7 +108,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Firmware Status
       - Last Update Status
   - Smart Lighting (1st Gen)\
-    (Ring 2nd Gen Smart Lighting, based on Amazon Sidewalk, is not currently supported)
+    **Note: Ring 2nd Gen Smart Lighting, based on Amazon Sidewalk, is not currently supported**
     - Lighting and motion sensor devices
     - Light groups (requires using Ring primary account)
     - Light duration (set per-device)
