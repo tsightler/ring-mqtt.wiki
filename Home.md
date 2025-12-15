@@ -70,7 +70,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Serial Number
       - Firmware status
       - Device volume
-  - Ring Camera Devices (must set "enable_cameras" config option to "true")
+  - Ring Cameras/Doorbells **(must set "enable_cameras" config option to "true")**
     - Motion Events
     - Doorbell (Ding) Events
     - Lights (for capable devices)
@@ -85,7 +85,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Wired Network Name
       - Firmware Status
       - Last Update Status
-  - Ring Chimes (requires using Ring primary account, must set "enable_cameras" config option to "true")
+  - Ring Chimes **(must set "enable_cameras" config option to "true", requires using Ring primary account)**
     - Volume Control
     - Play ding/motion sounds
     - Enter/Exit Snooze Mode
@@ -96,7 +96,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Wired Network Name
       - Firmware Status
       - Last Update Status
-  - Ring Intercom/Ring Video Intercom (must set "enable_cameras" config option to "true")\
+  - Ring Intercom/Ring Video Intercom **(must set "enable_cameras" config option to "true")**\
     **Note: Intercoms support only the following features, no video/audio streaming** 
     - Ding state
     - Lock state
@@ -113,7 +113,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
     - Light groups (requires using Ring primary account)
     - Light duration (set per-device)
     - Device info sensor with detailed state information (exact info varies by device)
-  - Location Modes
+  - Location Modes 
     - For locations without a Ring Alarm, can add a security panel style device for controlling camera settings via Ring Location Modes feature
     - Displays as an Alarm Panel in Home Assistant for setting modes and displaying mode state
     - Must be explicitly enabled using **enable_modes** config option
