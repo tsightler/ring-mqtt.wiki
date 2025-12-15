@@ -52,7 +52,8 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
     - Ring Contact and Motion Sensors
     - Ring Flood/Freeze Sensor
     - Ring Smoke/CO Listener
-    - First Alert Z-Wave Smoke/CO Detector
+    - First Alert Z-Wave Smoke/CO Alarm
+    - Kiddie Smart Smoke/CO Alarm
     - Ring Retro Kit Zones
     - Ring Range Extender
     - Ring External Siren
@@ -95,7 +96,8 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Wired Network Name
       - Firmware Status
       - Last Update Status
-  - Ring Intercom (must set "enable_cameras" config option to "true")
+  - Ring Intercom/Ring Video Intercom (must set "enable_cameras" config option to "true")\
+    **Note: Intercoms support only the following features, no video/audio streaming** 
     - Ding state
     - Lock state
     - Unlock door
@@ -105,7 +107,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
       - Wired Network Name
       - Firmware Status
       - Last Update Status
-  - Smart Lighting
+  - Smart Lighting (1st Gen only -- 2nd Gen Ring Smart Lighting is based on Amazon Sidewalk Network and not currently supported)
     - Lighting and motion sensor devices
     - Light groups (requires using Ring primary account)
     - Light duration (set per-device)
