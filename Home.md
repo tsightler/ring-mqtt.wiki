@@ -3,7 +3,7 @@
 ## Overview
 The ring-mqtt project acts as a bridge to allow Ring alarm, camera, and smart lighting devices to be monitored and controlled via simple MQTT messages thus enabling integration with automation tools that can leverage the open standards based MQTT protocol.  Video streaming is also supported by providing an RTSP gateway service that allows any media client supporting the RTSP protocol to connect to a Ring camera live stream or to play back recorded events (Ring Protect subscription required for event recording playback).  Please review the full list of [supported devices and features](#supported-devices-and-features) for more information on current capabilities.
 
-The code is written primarily in JavaScript and leverages the excellent [ring-client-api](https://github.com/dgreif/ring) which communicates with Ring devices via the same API used by the official Ring apps.  For video streaming ring-client-api establishes at WebRTC session and makes the stream available locally via [go2rtc](https://github.com/AlexxIT/go2rtc) and will automatically start and stop the stream on-demand when any RTSP client is connected.
+The code is written primarily in JavaScript and features an embedded Ring API client communicating via the same API leveraged by the official Ring apps, including the Ring v3 API for location and device discovery. For video streaming, a custom Ring WebRTC-to-RTSP gateway service written in Go (`ringstream`) handles WebRTC sessions and exposes streams locally via RTSP on-demand. The streaming engine supports both native H.265 (HEVC 2K/4K) and H.264 (AVC) with significant reductions in host CPU and memory usage.
 
 Home Assistant style MQTT device discovery is supported which allows for easy integration with minimal configuration (requires the Home Assistant Mosquitto/MQTT integration to be enabled and working properly).  For those using Home Assistant OS, or other supervised Home Assistant installations, the sister [Home Assistant Addon](https://github.com/tsightler/ring-mqtt-ha-addon) project allows easy installation of the official ring-mqtt Docker image via the native add-on store capabilities (not HACS).
 
@@ -25,7 +25,7 @@ Please read the detailed [video streaming documentation](https://github.com/tsig
 The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming CCTV cameras.  Ring cameras are designed to work with Ring cloud servers for on-demand streaming based on detected events (motion/ding) or interactive viewing, even when using ring-mqtt, all streaming still goes through Ring cloud servers and is not local.  Attempting to leverage this project for continuous streaming is not a supported use case and attempts to do so will almost certainly end in disappointment, this includes use with NVR tools like Frigate, Zoneminder or others and there are significant functional side effects to doing so, most notably loss of motion/ding events while streaming (Ring cameras only send alerts when they are not actively streaming/recording).  While you are of course welcome to use this project however you like, questions about use of such tools, or issues opened about these tools, will be locked and deleted.
 
 ## Supported Devices and Features
-- Full support for 2FA including embedded web based authentication app (addon and standalone installs only, Docker includes a simple CLI)
+- Full support for 2FA including an embedded web-based authentication UI (port 55123) and CLI authentication tool
 - Supports the following devices and features:
   - Alarm Devices
     - Alarm Control Panel
@@ -53,7 +53,8 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
     - Ring Flood/Freeze Sensor
     - Ring Smoke/CO Listener
     - First Alert Z-Wave Smoke/CO Alarm
-    - Kiddie Smart Smoke/CO Alarm
+    - Kidde Smart Smoke and Smoke/CO Alarms (all wired and battery variants)
+    - Zooz Z-Wave Water Shut-off Valves
     - Ring Retro Kit Zones
     - Ring Range Extender
     - Ring External Siren
@@ -78,6 +79,7 @@ The ring-mqtt project does not turn Ring cameras into 24x7/continuous streaming 
     - [Snapshots](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#snapshot-options) (images refresh on motion events or scheduled refresh interval).
     - Live video streams via RTSP (streams start on-demand or can also be started via MQTT, for example to record based on events from other devices)
     - Recorded event streams via RTSP (playback of last 5 motion/ding recorded events selected via MQTT)
+    - Configurable Video Mode select entity (`Compatible` H.264 vs `Optimal` H.265/HEVC)
     - Battery Level (detailed battery data such as charging status and aux battery state in attributes)
     - Wireless Signal in dBm (Wireless network in attributes)
     - Device info sensor with detailed state information such as (exact info varies by device):
@@ -149,7 +151,7 @@ This option can also be useful when using the script with external MQTT tools as
 
 **Example for Docker**
 ```bash
-docker run -it --rm --mount type=bind,source=/etc/ring-mqtt,target=/data -e "DEBUG=ring-*" tsightler/ring-mqtt
+docker run -it --rm --mount type=bind,source=/etc/ring-mqtt,target=/data -e "DEBUG=ring-*" ghcr.io/tsightler/ring-mqtt
 ```
 
 **Example for Standard Install**\

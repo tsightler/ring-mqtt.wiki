@@ -4,15 +4,24 @@ While ring-mqtt is focused primarily on providing an MQTT gateway for various Ri
 Although Ring is rolling out 24x7 streaming support for some specific camera models, all Ring cameras stream only via Ring cloud servers and most are designed primarily for on-demand streaming based on detected events (motion/ding) or short term (10 minute) interactive viewing/recording.  Even when using ring-mqtt, all streaming still goes through these Ring cloud servers and is not local.  While it is possible to use this project to achieve near continuous streaming, running the live stream continuously can have serious negative effects on your Ring experience, including high energy drain (especially for battery powered cameras) and overheating.  Also, Ring cameras will not send motion notifications while live streaming is active, so functionality is lost in this case as well.
 
 ### Overview
-Ring video streaming support is implemented by running a local RTSP server provided by the excellent [go2rtc](https://github.com/AlexxIT/go2rtc) project.  Each discovered camera creates two RTSP paths that allow viewing the live camera stream and also to play back recorded streams saved on Ring servers.  These streams use the following format:
+Ring video streaming support is implemented by a custom Ring WebRTC-to-RTSP gateway service written in Go (`ringstream`). Each discovered camera creates two RTSP paths that allow viewing the live camera stream and also to play back recorded streams saved on Ring servers. These streams are served on TCP port 8554 using the following format:
 
-Live Stream:  rtsp://<ip_or_hostname>/<camera_id>_live  
-Event Stream: rtsp://<ip_or_hostname>/<camera_id>_event
+Live Stream:  rtsp://<ip_or_hostname>:8554/<camera_id>_live  
+Event Stream: rtsp://<ip_or_hostname>:8554/<camera_id>_event
 
-Optionally, users can define the livestream_user and livestream_pass configuration options and those values will be used to require authentication to the RTSP server, changing the paths as follows:
+Optionally, users can define the `livestream_user` and `livestream_pass` configuration options and those values will be used to require authentication to the RTSP server, changing the paths as follows:
 
-Live Stream:  rtsp://<livestream_user>:<livestream_password>@<ip_or_hostname>/<camera_id>_live  
-Event Stream: rtsp://<livestream_user>:<livestream_password>@<ip_or_hostname>/<camera_id>_event
+Live Stream:  rtsp://<livestream_user>:<livestream_password>@<ip_or_hostname>:8554/<camera_id>_live  
+Event Stream: rtsp://<livestream_user>:<livestream_password>@<ip_or_hostname>:8554/<camera_id>_event
+
+### Video Mode (H.264 vs H.265 / HEVC)
+Starting with version 6.0, ring-mqtt supports native H.265 (HEVC) streams for cameras that support higher resolutions (2K/4K). Each camera exposes a **Video Mode** configuration selector in Home Assistant (and via MQTT):
+
+- **Compatible (Default):** Forces the camera to negotiate an H.264 (AVC) stream with Ring servers. This is universally compatible with all web browsers, operating systems, and media players.
+- **Optimal:** Attempts to negotiate native H.265 (HEVC) with Ring servers on capable cameras (such as Video Doorbell Pro 2, Floodlight Cam Pro, Stick Up Cam Pro, etc.). This allows higher bitrates and native 2K/4K resolution for the best possible picture quality.
+
+> **Important Playback Considerations for H.265:**  
+> While native H.265 provides the best video quality, playback depends on the combination of client browser, OS, and hardware video decoder support. In environments like Google Chrome on Windows, browser playback relies on hardware HEVC decoders which are much more sensitive to packet loss or jitter during the WebRTC-to-RTSP translation. If you experience video stuttering, green frames, or playback freezes when using `Optimal`, switch the camera's Video Mode back to `Compatible`.
 
 To make the camera setup as simple as possible, ring-mqtt attempts to "guess" the required RTSP and publishes these values as attributes of the camera info sensor.  Note that these values aren't always 100% correct, and you may need to tweak the hostname/IP or port numbers in some cases.  These values can be viewed using a MQTT client or, when using ring-mqtt with Home Assistant, they can be accessed in the UI via the following these steps:
 
@@ -118,22 +127,23 @@ Of course there are other possible automation options as well, and, even without
 See the [Video Streaming](https://github.com/tsightler/ring-mqtt/wiki/Frequently-Asked-Questions-(FAQ)#video-streaming) section of the main FAQ page.
 
 ### How it works - the gory details
-The concept for streaming is quite simple and credit for the original idea must go to gilliginsisland's post on the [ring-hassio project](https://github.com/jeroenterheerdt/ring-hassio/issues/51).  While I was already working on a concept implementation for ring-mqtt, when I read that post I realized that it was a really strong model that could be married with ring-mqtt to support live streaming in a way that fit well within the project.  The post described a method to use rtsp-simple-server and its ability to run a script on demand to directly run a node instance that leveraged ring-client-api to connect to Ring and start the live stream.  Since ring-mqtt already ran in node and used ring-client-api, and already contained code for starting streams, I decided that instead of starting a separate node script, which had high startup delay and memory overhead, I could just have rtsp-simple-server run a simple shell script that used MQTT as the lightweight control channel to signal ring-mqtt to start/stop the stream on demand from streaming clients while also allowing streams/recording to be easily controlled manually via MQTT commands, which was also a commonly requested feature.
+Starting with version 6.0, ring-mqtt features an entirely re-written video streaming pipeline powered by a custom Ring WebRTC-to-RTSP gateway service written in Go (`ringstream`). This helper service runs alongside ring-mqtt and serves RTSP directly on port 8554, replacing the older TypeScript/WeRIFT and go2rtc bridging solutions with a lightweight, high-performance architecture.
 
-Digging more into rtsp-simple-server, I found that it not only had the ability to run a script on demand, but also included a simple REST API so that it could be easily configured and controlled dynamically from the parent ring-mqtt node instance meaning that it would require no additional manual setup.  Below is the general workflow:
+Below is the general workflow:
 
-**Step 1** - During startup, ring-mqtt checks if camera support is enabled and, if so, spawns and monitors an rtsp-simple-server process.  
+**Step 1** - During startup, ring-mqtt initializes the Go stream helper daemon (`ringstream`) and establishes a local WebSocket control channel.  
   
-**Step 2** - After device discovery, ring-mqtt leverages the rtsp-simple-server REST API to register the RTSP paths with a configured on-demand script handler that will execute the shell script and pass the proper MQTT topic information for each path using environment variables.  
+**Step 2** - As cameras are discovered or their configuration (such as Video Mode or credentials) changes, ring-mqtt pushes the camera details to `ringstream` over the local control socket.  
   
-**Step 3a** - A stream is started by any media client connecting to the RTSP path for the camera (rtsp://hostname:8554/<camera_id>_live or hostname:8554/<camera_id>_event).  
+**Step 3a** - A live stream is started on-demand whenever any media client connects to the camera's RTSP live path (`rtsp://<hostname>:8554/<camera_id>_live`).  
 **-- or --**  
-**Step 3b** - The command to manually start a stream is received via MQTT.  In this case ring-mqtt internally starts a small FFmpeg process that connects as an RTSP client to trigger the on-demand stream.  This process does nothing but copy the audio stream to null, just enough to keep the stream alive while keeping CPU usage extremely low.  
+**Step 3b** - A live stream is triggered manually via MQTT or Home Assistant (for example, by toggling the camera's stream switch). In this case, ring-mqtt signals `ringstream` via the control channel to hold the live stream open.  
   
-**Step 4a** - If an existing stream is already active and publishing to the requested path, the client simply connects to the existing stream in progress  
-**-- or --**  
-**Step 4b** - If there is not an active publisher for that stream, rtsp-simple-server runs the shell script to start and monitor the progress of the stream via MQTT.  Since this is just a simple script sending a single MQTT command to an already running process, the startup process is fast and lightweight as ring-mqtt already has a connection to the Ring API and the communication channel with MQTT is local and takes only a few ms.  Usually, the live stream starts in ~2-3 second although buffering by the media client usually means the stream takes a few additional seconds to actually appear in the UI or media client.  
+**Step 4** - When a stream request is initiated, `ringstream` connects directly to Ring's servers and negotiates the WebRTC session natively in Go:
+- For cameras set to `Optimal` Video Mode, `ringstream` negotiates native H.265 (HEVC) on supported 2K/4K cameras; for cameras set to `Compatible`, it negotiates H.264 (AVC).
+- RTP video packets are filtered for duplicate and out-of-order packets and forwarded directly into the RTSP stream without video transcoding.
+- Audio packets (G.711 μ-law from Ring) are transcoded to AAC for playback compatibility with players like Home Assistant.  
   
-**Step 5** - The RTSP server continues to stream to the clients, once the stream times out on the Ring side, or the last client disconnects, rtsp-simple-server stops the on-demand script, which sends the MQTT command to stop the stream prior to exiting.
+**Step 5** - If multiple media clients connect to the same stream concurrently, they share the single active session. When the last client disconnects (or the manual stream switch is turned off), `ringstream` shuts down the WebRTC connection after ~5-10 seconds to conserve camera battery, prevent bandwidth overuse, and avoid cloud streaming timeouts.  
 
-The overall process is fairly light on CPU and memory because the FFmpeg process that is receiving the stream is only copying the existing AVC video stream to the RTSP server with no modification/transcoding.  The only transcoding is of the audio stream because the primary stream is G.711 μ-law while the Home Assistant stream component is compatible with AAC so the FFmpeg process does create and stream a second AAC based audio channel for maximum compatibility (players can choose the stream with which they are compatible).
+For recorded event playback (`rtsp://<hostname>:8554/<camera_id>_event`), `ringstream` directly streams the recorded video from Ring's cloud servers into the RTSP feed on demand using the same unified pipeline.
