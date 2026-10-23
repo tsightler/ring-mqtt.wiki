@@ -23,6 +23,41 @@ Starting with version 6.0, ring-mqtt supports native H.265 (HEVC) streams for ca
 > **Important Playback Considerations for H.265:**  
 > While native H.265 provides the best video quality, playback depends on the combination of client browser, OS, and hardware video decoder support. In environments like Google Chrome on Windows, browser playback relies on hardware HEVC decoders which are much more sensitive to packet loss or jitter during the WebRTC-to-RTSP translation. If you experience video stuttering, green frames, or playback freezes when using `Optimal`, switch the camera's Video Mode back to `Compatible`.
 
+### Low-Latency WebRTC with go2rtc (and the HEVC / FFmpeg Fix)
+For the best streaming experience in Home Assistant, it is highly recommended to use [go2rtc](https://github.com/AlexxIT/go2rtc) to convert the RTSP feed into low-latency WebRTC for live dashboard viewing. This eliminates the 5–10 second delay and 5-minute stream hangover inherent to Home Assistant's built-in HLS stream component.
+
+However, if you use **Optimal** Video Mode (H.265 / HEVC), you may encounter a known compatibility issue between FFmpeg and stock go2rtc.
+
+#### The Issue: FFmpeg Aggregation Packets & go2rtc Freezes
+When Home Assistant handles an RTSP camera feed or passes it to go2rtc via FFmpeg (`ffmpeg:rtsp://...`), FFmpeg re-packetizes the HEVC stream into RFC 7798 §4.4.2 **Aggregation Packets (AP)** (payload type 48) to bundle small NAL units into a single RTP packet.
+
+Stock versions of go2rtc do not support RFC 7798 aggregation packets in their H.265 RTP depayloader (it only recognizes single NAL units and fragmentation units). When an aggregation packet arrives, stock go2rtc fails to unpack it and emits corrupt slice data. The symptom in Home Assistant is:
+* An H.265 stream that plays for 1 to 2 seconds and then permanently freezes, or
+* A solid green screen immediately upon opening the live stream.
+
+*(Note: H.264 / `Compatible` mode is completely unaffected because H.264 uses a different RTP depayloader that already supports aggregation packets).*
+
+#### The Fix: The Patched `go2rtc-hevc-fix` Add-on
+Upstream [PR #2296](https://github.com/AlexxIT/go2rtc/pull/2296) adds the missing RFC 7798 aggregation packet handling to go2rtc. Until this PR is merged and released in an official go2rtc build, a drop-in replacement add-on named **go2rtc-hevc-fix** is provided directly in the [ring-mqtt Home Assistant Addon repository](https://github.com/tsightler/ring-mqtt-ha-addon).
+
+This add-on compiles go2rtc from source with PR #2296 applied and is identical to the official add-on in every other respect.
+
+#### How to Install and Use `go2rtc-hevc-fix`:
+1. **Add Repository:** In Home Assistant, navigate to **Settings → Add-ons → Add-on Store → ⋮ (top right) → Repositories**, and ensure the ring-mqtt addon repository is added:  
+   `https://github.com/tsightler/ring-mqtt-ha-addon`
+2. **Install Add-on:** Find **go2rtc-hevc-fix** in the add-on store list and click **Install**.  
+   *Note: Because this add-on compiles the patched go2rtc binary on your device, initial installation takes 2–4 minutes; subsequent starts are instantaneous.*
+3. **Start the Add-on:** Start **go2rtc-hevc-fix** (and optionally enable "Start on boot" and "Watchdog").
+4. **Configure Home Assistant Integration:** In Home Assistant, navigate to **Settings → Devices & Services → go2rtc**. Configure the integration to point to the external go2rtc instance:  
+   `http://<home-assistant-ip>:1984` (or `http://localhost:1984`)  
+   This instructs Home Assistant to delegate WebRTC streaming to this patched add-on instead of its embedded go2rtc instance.
+5. **Port Coexistence:** The add-on uses standard go2rtc host ports (1984, 8554, 8555). This does not conflict with Home Assistant's embedded go2rtc (which runs on port 11984). However, if you have exposed ring-mqtt's *external* RTSP port on host 8554, change go2rtc's RTSP port in `/config/go2rtc.yaml` to avoid a port collision:
+   ```yaml
+   rtsp:
+     listen: ":18554"
+   ```
+6. **Reverting in the Future:** Once upstream PR #2296 is officially released in go2rtc, you can simply uninstall `go2rtc-hevc-fix` and switch back to the official go2rtc add-on. Your configuration in `/config/go2rtc.yaml` is fully preserved.
+
 To make the camera setup as simple as possible, ring-mqtt attempts to "guess" the required RTSP and publishes these values as attributes of the camera info sensor.  Note that these values aren't always 100% correct, and you may need to tweak the hostname/IP or port numbers in some cases.  These values can be viewed using a MQTT client or, when using ring-mqtt with Home Assistant, they can be accessed in the UI via the following these steps:
 
 1. Find and select the desired camera from the Home Assistant **Devices** list view
