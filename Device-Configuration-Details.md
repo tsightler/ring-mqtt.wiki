@@ -1,6 +1,4 @@
-**Note:  This page is a work-in-progress and is not yet complete**
-
-This page provides device specific configuration details and an overview of the MQTT topics used.  Note that, when used with Home Assistant, it's generally not required to use the MQTT topics directly as the devices will appear in Home Assistant and can be automated there, however, topics are included for those using other tools such as NodeRED.
+This page provides device-specific configuration details and an overview of the capabilities supported across Ring devices and accessories. Note that, when used with Home Assistant, it's generally not required to configure or monitor MQTT topics directly as devices and entities are automatically created via MQTT discovery, however, topic references are documented for users leveraging other platforms such as Node-RED.
 
 - Supports the following devices and features:
   - Alarm Devices
@@ -29,6 +27,8 @@ This page provides device specific configuration details and an overview of the 
     - Ring Flood/Freeze Sensor
     - Ring Smoke/CO Listener
     - First Alert Z-Wave Smoke/CO Detector
+    - Kidde Smoke and Smoke/CO Alarms (all wired and battery Z-Wave variants)
+    - Zooz Z-Wave Water Valves
     - Ring Retro Kit Zones
     - Ring Range Extender
     - Ring External Siren
@@ -49,9 +49,10 @@ This page provides device specific configuration details and an overview of the 
     - Motion Events
     - Doorbell (Ding) Events
     - Lights (for capable devices)
-    - Siren (for capable device)
-    - [Snapshots](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#snapshot-options) (images refresh on motion events or scheduled refresh interval).
-    - Live video streams via RTSP (streams start on-demand or can also be started via MQTT, for example to record based on events from other devices)
+    - Siren (for capable devices)
+    - [Snapshots](https://github.com/tsightler/ring-mqtt/wiki/Configuration-Details#camera-snapshots) (images refresh on motion events or scheduled refresh interval)
+    - Video Mode selector (`Compatible` [H.264] vs `Optimal` [H.265 / HEVC])
+    - Live video streams via RTSP (streams start on-demand via the Go `ringstream` gateway on port 8554 or can be controlled via MQTT)
     - Recorded event streams via RTSP (playback of last 5 motion/ding recorded events selected via MQTT)
     - Battery Level (detailed battery data such as charging status and aux battery state in attributes)
     - Wireless Signal in dBm (Wireless network in attributes)

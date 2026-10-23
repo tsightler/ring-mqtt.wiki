@@ -5,16 +5,16 @@ ring/<location_id>/<ring_category>/<device_id>/<device_type>/state
 ring/<location_id>/<ring_category>/<device_id>/<device_type>/command
 ```
 
-The <ring_category> is either "alarm", "smart_lighting", "camera", or "chime" based on the type of device.  Cameras are doorbells, stickup, spotlight or floodlight cams.  Alarm devices are any devices connected via the Alarm base station and smart_lighting is any device connected via the smart lighting bridge.
+The <ring_category> is either "alarm", "smart_lighting", "camera", or "chime" based on the type of device. Cameras are doorbells, stickup, spotlight or floodlight cams. Alarm devices are any devices connected via the Alarm base station and smart_lighting is any device connected via the smart lighting bridge.
 
-The script monitors hub-based devices (alarm and smart lighting) via the WebSocket connection and uses the automatic 20 status second polling to keep a heartbeat for polled devices (cameras and chimes), automatically updating the online/offline state of the devices based on this connectivity information.  As this is device level connectivity is published to "status" at the device_id level:
+The script monitors hub-based devices (alarm and smart lighting) via the WebSocket connection and uses automatic 20-second status polling to keep a heartbeat for polled devices (cameras and chimes), automatically updating the online/offline state of the devices based on this connectivity information. Device level connectivity is published to "status" at the device_id level:
 ```
-ring/<location_id>/<product_category>/<device_id>/status
+ring/<location_id>/<ring_category>/<device_id>/status
 ```
 
-Each device also includes an information sensor that provides various supplemental data for the device in JSON format.  The available information varies by device type and includes data such as battery level, tamper status, communication state, volume, Wi-Fi signal strength, and other device specific information.  Recent versions also include separate attribute sensors for battery, tamper and wireless status.
+Each device also includes an information sensor that provides various supplemental data for the device in JSON format. The available information varies by device type and includes data such as battery level, tamper status, communication state, volume, Wi-Fi signal strength, and other device specific information. Attribute sensors are also published for battery, tamper, and wireless status.
 
-For the individual device capabilities, the state and command messages are simple text based values (not JSON), generally using the default values for the equivalent Home Assistant device integration.  Some devices have multiple capabilities, such as a multi-level-switch with both on/off and brightness, so they will have a standard state/command topic and an additional topic in the format of <capability>_state and <capability>_topic.  Below is a listing of the supported devices, topics and their supported values.
+For individual device capabilities, the state and command messages are simple text based values (not JSON), generally matching the default values for the equivalent Home Assistant device integration. Some devices have multiple capabilities, such as a multi-level switch with both on/off and brightness, which will have a standard state/command topic and an additional topic in the format of <capability>_state and <capability>_command. Below is a listing of the supported devices, topics, and their supported values.
 
 ## Device Topics
 ### Alarm Control Panel (virtual device)
@@ -62,7 +62,6 @@ ring/<location_id>/alarm/<device_id>/bypass_mode/command <-- Set sensor bypass m
                                                              - Never
                                                              - Faulted
                                                              - Always
-
 ```
 
 ### Contact Sensor
@@ -104,13 +103,13 @@ ring/<location_id>/alarm/<device_id>/temperature/state  <-- Temperature in Celsi
 ring/<location_id>/alarm/<device_id>/info/state         <-- Device info sensor
 ```
 
-### Smoke Detector/Alarm
+### Smoke Detector / Alarm (First Alert, Kidde, etc.)
 ```
 ring/<location_id>/alarm/<device_id>/smoke/state     <-- ON = Smoke Detected
 ring/<location_id>/alarm/<device_id>/info/state      <-- Device info sensor
 ```
 
-### CO Detector/Alarm
+### CO Detector / Alarm (First Alert, Kidde, etc.)
 ```
 ring/<location_id>/alarm/<device_id>/co/state        <-- ON = CO Detected
 ring/<location_id>/alarm/<device_id>/info/state      <-- Device info sensor
@@ -130,17 +129,24 @@ ring/<location_id>/alarm/<device_id>/freeze/state    <-- ON = Freeze Detected
 ring/<location_id>/alarm/<device_id>/info/state      <-- Device info sensor
 ```
 
+### Water Valve (Zooz, etc.)
+```
+ring/<location_id>/alarm/<device_id>/valve/state     <-- Valve state (open, closed, opening, closing)
+ring/<location_id>/alarm/<device_id>/valve/command   <-- Set valve state (open, close)
+ring/<location_id>/alarm/<device_id>/info/state      <-- Device info sensor
+```
+
 ### Switch
 ```
 ring/<location_id>/alarm/<device_id>/switch/state    <-- Get ON/OFF state
-ring/<location_id>/alarm/<device_id>/switch/command  <-- Set ON/OF state
+ring/<location_id>/alarm/<device_id>/switch/command  <-- Set ON/OFF state
 ring/<location_id>/alarm/<device_id>/info/state      <-- Device info sensor
 ```
 
 ### Dimmer Switch
 ```
 ring/<location_id>/alarm/<device_id>/light/state               <-- Get ON/OFF state
-ring/<location_id>/alarm/<device_id>/light/command             <-- Set ON/OF state
+ring/<location_id>/alarm/<device_id>/light/command             <-- Set ON/OFF state
 ring/<location_id>/alarm/<device_id>/light/brightness_state    <-- Get brightness state (0-100)
 ring/<location_id>/alarm/<device_id>/light/brightness_command  <-- Set brightness state (0-100)
 ```
@@ -148,7 +154,7 @@ ring/<location_id>/alarm/<device_id>/light/brightness_command  <-- Set brightnes
 ### Fan Switch
 ```
 ring/<location_id>/alarm/<device_id>/fan/state                 <-- Get ON/OFF state
-ring/<location_id>/alarm/<device_id>/fan/command               <-- Set ON/OF state
+ring/<location_id>/alarm/<device_id>/fan/command               <-- Set ON/OFF state
 ring/<location_id>/alarm/<device_id>/fan/speed_state           <-- Get fan preset speed
                                                                    - low (<=33%)
                                                                    - medium (>=34% && <=67%)
@@ -196,9 +202,9 @@ ring/<location_id>/alarm/<device_id>/thermostat/temperature_low_command   <-- Se
 ring/<location_id>/alarm/<device_id>/thermostat/temperature_high_state    <-- Current range high temperature °C (auto mode)
 ring/<location_id>/alarm/<device_id>/thermostat/temperature_high_command  <-- Set range high temperature °C (auto mode)
 
-ring/<location_id>/alarm/<device_id>/thermostat/current_temerature_state <-- Current temperature °C
+ring/<location_id>/alarm/<device_id>/thermostat/current_temperature_state <-- Current temperature °C
 ring/<location_id>/alarm/<device_id>/thermostat/fan_mode_state           <-- Current fan operating mode
-                                                                             Exact modes vary with different thermostat devices, common modes are
+                                                                             Exact modes vary with different thermostat devices, common modes are:
                                                                              - Auto
                                                                              - On
                                                                              - Circulate
@@ -224,11 +230,21 @@ ring/<location_id>/camera/<device_id>/light/state               <-- Get Light ON
 ring/<location_id>/camera/<device_id>/light/command             <-- Set Light ON/OFF
 ring/<location_id>/camera/<device_id>/siren/state               <-- Get Siren ON/OFF
 ring/<location_id>/camera/<device_id>/siren/command             <-- Set Siren ON/OFF
-ring/<location_id>/camera/<device_id>/info/state                <-- Device info sensor
+ring/<location_id>/camera/<device_id>/video_mode/state          <-- Get video mode:
+                                                                    - Compatible (forces H.264)
+                                                                    - Optimal (enables native H.265 if supported)
+ring/<location_id>/camera/<device_id>/video_mode/command        <-- Set video mode (Compatible, Optimal)
 ring/<location_id>/camera/<device_id>/snapshot/image            <-- Snapshot images (JPEG binary data)
 ring/<location_id>/camera/<device_id>/snapshot/attributes       <-- JSON attributes for image (timestamp)
+ring/<location_id>/camera/<device_id>/snapshot_mode/state       <-- Get snapshot mode:
+                                                                    - Auto
+                                                                    - Motion
+                                                                    - Interval
+                                                                    - All
+                                                                    - Disabled
+ring/<location_id>/camera/<device_id>/snapshot_mode/command     <-- Set snapshot mode (Auto, Motion, Interval, All, Disabled)
 ring/<location_id>/camera/<device_id>/snapshot_interval/state   <-- Get snapshot refresh interval
-ring/<location_id>/camera/<device_id>/snapshot_interval/command <-- Set snapshot refresh interval (10-604800)
+ring/<location_id>/camera/<device_id>/snapshot_interval/command <-- Set snapshot refresh interval (10-604800 seconds)
 ring/<location_id>/camera/<device_id>/stream/state              <-- Get live stream ON/OFF
 ring/<location_id>/camera/<device_id>/stream/command            <-- Set live stream ON/OFF
 ring/<location_id>/camera/<device_id>/stream/attributes         <-- Detailed live stream state:
@@ -244,7 +260,7 @@ ring/<location_id>/camera/<device_id>/event_stream/attributes   <-- Detailed eve
                                                                     - active
                                                                     - failed
 ring/<location_id>/camera/<device_id>/event_select/state        <-- Get selected event stream
-ring/<location_id>/camera/<device_id>/event_select/command      <-- Set selected event stream
+ring/<location_id>/camera/<device_id>/event_select/command      <-- Set selected event stream:
                                                                     - Motion 1-5
                                                                     - On-demand 1-5
                                                                     - Ding 1-5 (Doorbells only)
@@ -253,6 +269,7 @@ ring/<location_id>/camera/<device_id>/event_select/command      <-- Set selected
                                                                     3 = 3rd most recent event
                                                                     4 = 4th most recent event
                                                                     5 = 5th most recent event
+ring/<location_id>/camera/<device_id>/info/state                <-- Device info sensor
 ```
 
 ### Chime
@@ -274,7 +291,7 @@ ring/<location_id>/chime/<device_id>/info/state                <-- Device info s
 ```
 
 ### Ring Smart Lighting
-Available topics vary on device capabilities.
+Available topics vary based on device capabilities.
 ```
 ring/<location_id>/lighting/<device_id>/motion/state              <-- ON = Motion Detected
 ring/<location_id>/lighting/<device_id>/light/state               <-- Get Light ON/OFF
@@ -282,7 +299,7 @@ ring/<location_id>/lighting/<device_id>/light/command             <-- Set Light 
 ring/<location_id>/lighting/<device_id>/light/brightness_state    <-- Get brightness (0-100)
 ring/<location_id>/lighting/<device_id>/light/brightness_command  <-- Set brightness (0-100)
 ring/<location_id>/lighting/<device_id>/light/duration_state      <-- Get light duration (0-32767)
-ring/<location_id>/lighting/<device_id>/light/duration_command    <-- Set light duration (0-32757)
+ring/<location_id>/lighting/<device_id>/light/duration_command    <-- Set light duration (0-32767)
 ring/<location_id>/lighting/<device_id>/info/state                <-- Device info sensor
 ```
 
