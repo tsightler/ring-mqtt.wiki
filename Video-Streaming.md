@@ -1,10 +1,7 @@
 While ring-mqtt is focused primarily on providing an MQTT gateway for various Ring sensor information and configuration settings it also includes the ability to expose Ring cameras as generic RTSP cameras so that they can be easily used with nearly any automation platform.  If you are interested in leveraging this capability, please read this section carefully.
 
-**!!!! Important note regarding camera support !!!!**    
-Although Ring is rolling out 24x7 streaming support for some specific camera models, all Ring cameras stream only via Ring cloud servers and most are designed primarily for on-demand streaming based on detected events (motion/ding) or short term (10 minute) interactive viewing/recording.  Even when using ring-mqtt, all streaming still goes through these Ring cloud servers and is not local.  While it is possible to use this project to achieve near continuous streaming, running the live stream continuously can have serious negative effects on your Ring experience, including high energy drain (especially for battery powered cameras) and overheating.  Also, Ring cameras will not send motion notifications while live streaming is active, so functionality is lost in this case as well.
-
 ### Overview
-Ring video streaming support is implemented by a custom Ring WebRTC-to-RTSP gateway service written in Go (`ringstream`). Each discovered camera creates two RTSP paths that allow viewing the live camera stream and also to play back recorded streams saved on Ring servers. These streams are served on TCP port 8554 using the following format:
+Ring video streaming support is implemented using a custom Ring WebRTC-to-RTSP gateway service written in Go (`ringstream`). Each discovered camera creates two RTSP paths that allow viewing both the live camera stream as well as play back recorded streams saved on Ring servers. These streams are served on TCP port 8554 using the following format:
 
 Live Stream:  rtsp://<ip_or_hostname>:8554/<camera_id>_live  
 Event Stream: rtsp://<ip_or_hostname>:8554/<camera_id>_event
@@ -15,21 +12,19 @@ Live Stream:  rtsp://<livestream_user>:<livestream_password>@<ip_or_hostname>:85
 Event Stream: rtsp://<livestream_user>:<livestream_password>@<ip_or_hostname>:8554/<camera_id>_event
 
 ### Video Mode (H.264 vs H.265 / HEVC)
-Starting with version 6.0, ring-mqtt supports native H.265 (HEVC) streams for cameras that support higher resolutions (2K/4K). Each camera exposes a **Video Mode** configuration selector in Home Assistant (and via MQTT):
+Starting with version 6.0, ring-mqtt supports native H.265 (HEVC) streams for Ring cameras that support it (almost all modern Ring cameras). Each camera exposes a **Video Mode** configuration selector in Home Assistant (and via MQTT):
 
-- **Compatible (Default):** Forces the camera to negotiate an H.264 (AVC) stream with Ring servers. This is universally compatible with all web browsers, operating systems, and media players.
-- **Optimal:** Attempts to negotiate native H.265 (HEVC) with Ring servers on capable cameras (such as Video Doorbell Pro 2, Floodlight Cam Pro, Stick Up Cam Pro, etc.). This allows higher bitrates and native 2K/4K resolution for the best possible picture quality.
+- **Compatible (Default):** Requests only an H.264/AVC stream from Ring servers. This is by far the most compatible option with support in almost all web browsers, operating systems, and media players and is the same behavior in all previous ring-mqtt version.
+- **Optimal:** Requests H.265/HEVC from Ring servers if the camera properties indicate the device supports it. This provide for higher bitrates and native 2K/4K resolution for the best possible picture quality.
 
 > **Important Playback Considerations for H.265:**  
-> While native H.265 provides the best video quality, playback depends on the combination of client browser, OS, and hardware video decoder support. In environments like Google Chrome on Windows, browser playback relies on hardware HEVC decoders which are much more sensitive to packet loss or jitter during the WebRTC-to-RTSP translation. If you experience video stuttering, green frames, or playback freezes when using `Optimal`, switch the camera's Video Mode back to `Compatible`.
+> While native H.265 provides the best video quality, playback depends on the combination of client browser, OS, and hardware video decoder support. In environments like Google Chrome on Windows, browser playback depends on hardware HEVC decoders which are more sensitive to packet loss or jitter during the WebRTC-to-RTSP translation. If you experience video stuttering, green frames, or playback freezes when using `Optimal`, switch the camera's Video Mode back to `Compatible`.
 
-### Low-Latency WebRTC with go2rtc (and the HEVC / FFmpeg Fix)
-For the best streaming experience in Home Assistant, it is highly recommended to use [go2rtc](https://github.com/AlexxIT/go2rtc) to convert the RTSP feed into low-latency WebRTC for live dashboard viewing. This eliminates the 5–10 second delay and 5-minute stream hangover inherent to Home Assistant's built-in HLS stream component.
-
-However, if you use **Optimal** Video Mode (H.265 / HEVC), you may encounter a known compatibility issue between FFmpeg and stock go2rtc.
+### Home Assistant instability with H.265/HEVC RTSP streams
+Modern Home Assistant embeds a go2rtc binary directly into the platform which is used to provide native WebRTC viewing directly in the UI.  Unfortunately, a bug in go2rtc causes this configuration to be very unreliable with many H.265/HEVC streams.  A fix has already been submitted to the upstream go2rtc project but, for now, the PR has not yet merged into a released version.  For now, if you want to reliably use WebRTC H.265/HEVC live streaming from RTSP sources in native HA picture cards, you'll need to use the custom go2rtc app included this project repo.  More details on the issue, and instructions to install and configure the custom go2rtc, are below.  Hopefully this fix will be included in a future go2rtc version as it is not unique to ring-mqtt 
 
 #### The Issue: FFmpeg Aggregation Packets & go2rtc Freezes
-When Home Assistant handles an RTSP camera feed or passes it to go2rtc via FFmpeg (`ffmpeg:rtsp://...`), FFmpeg re-packetizes the HEVC stream into RFC 7798 §4.4.2 **Aggregation Packets (AP)** (payload type 48) to bundle small NAL units into a single RTP packet.
+When Home Assistant handles an RTSP camera feed it configures go2rtc to inject the feed via FFmpeg (`ffmpeg:rtsp://...`), FFmpeg re-packetizes the HEVC stream into RFC 7798 §4.4.2 **Aggregation Packets (AP)** (payload type 48) to bundle small NAL units into a single RTP packet.
 
 Stock versions of go2rtc do not support RFC 7798 aggregation packets in their H.265 RTP depayloader (it only recognizes single NAL units and fragmentation units). When an aggregation packet arrives, stock go2rtc fails to unpack it and emits corrupt slice data. The symptom in Home Assistant is:
 * An H.265 stream that plays for 1 to 2 seconds and then permanently freezes, or
